@@ -1,5 +1,7 @@
 ## Running Common Workflows
 
+A brief [demo video](https://youtu.be/QlRQ63n_mKw) on how to run workflows using Cromwell on Azure.
+
 ### Run Broad Institute of MIT and Harvard's Best Practices Pipelines on Cromwell on Azure:
 
 [Data pre-processing for variant discovery](https://github.com/microsoft/gatk4-data-processing-azure)<br/>
