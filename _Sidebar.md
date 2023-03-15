@@ -19,7 +19,10 @@ To search, expand the Pages section above.
 
 * [**Example Workflow: Convert FASTQ files to uBAM file**][example workflow]
 * [**Running Common Workflows**][common workflows]
+* [**Modifying WDLs for Azure**][modify wdl]
 </details>
+
+
 
 [comment]: <> (Links in order referenced in menu please)
 [home]: https://github.com/microsoft/CromwellOnAzure/wiki
@@ -31,3 +34,4 @@ To search, expand the Pages section above.
 
 [example workflow]: https://github.com/microsoft/CromwellOnAzure/wiki/Example-Workflow:-Convert-FASTQ-files-to-uBAM-file
 [common workflows]: https://github.com/microsoft/CromwellOnAzure/wiki/Running-Common-Workflows
+[modify wdl]: https://github.com/microsoft/CromwellOnAzure/wiki/Modifying-WDLs-for-Azure
