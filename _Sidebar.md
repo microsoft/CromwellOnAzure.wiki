@@ -11,9 +11,13 @@ To search, expand the Pages section above.
 <summary>Getting Started</summary>
 
 * [**Deploy Cromwell on Azure**][deploy coa]
+* [**Running Common Workflows**][common workflows]
 </details>
 
 [comment]: <> (Links in order referenced in menu please)
 [home]: https://github.com/microsoft/CromwellOnAzure/wiki
+
 [4.0.0]: https://github.com/microsoft/CromwellOnAzure/wiki/4.0.0-release-notes
+
 [deploy coa]: https://github.com/microsoft/CromwellOnAzure/wiki/Deploy-your-instance-of-Cromwell-on-Azure
+[common workflows]: https://github.com/microsoft/CromwellOnAzure/wiki/Running-Common-Workflows
