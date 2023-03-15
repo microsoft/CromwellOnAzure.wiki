@@ -1,8 +1,8 @@
-[Home][home]
+[**Home**][home]
 <details>
-<summary>Release Notes</summary>
+<summary>Release Notes</summary> 
 
-* [4.0.0 LATEST][4.0.0]
+ * [4.0.0 LATEST][4.0.0]
 </details>
 
 <details>
