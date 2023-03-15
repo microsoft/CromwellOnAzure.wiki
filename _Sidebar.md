@@ -4,13 +4,13 @@ To search, expand the Pages section above.
 <details>
 <summary>Release Notes and Important Announcements</summary> 
 
- * [4.0.0 LATEST][4.0.0]
+ * [**4.0.0 LATEST**][4.0.0]
 </details>
 
 <details>
 <summary>Getting Started</summary>
 
-* [Deploy Cromwell on Azure][deploy coa]
+* [**Deploy Cromwell on Azure**][deploy coa]
 </details>
 
 [comment]: <> (Links in order referenced in menu please)
