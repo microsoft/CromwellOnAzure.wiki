@@ -56,7 +56,7 @@ Once deployed, Cromwell on Azure configures the following Azure resources:
 * [Application Insights](https://docs.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview) - This contains logs from TES and the Trigger Service to enable debugging.
 * [Cosmos DB](https://docs.microsoft.com/en-us/azure/cosmos-db/introduction) - This database is used by TES, and includes information and metadata about each TES task that is run as part of a workflow.
 
-![Cromwell-On-Azure](/docs/screenshots/cromwellonazure.png)
+![Cromwell-On-Azure](https://github.com/microsoft/CromwellOnAzure/blob/main/docs/screenshots/cromwellonazure.png)
 
 All of these resources will be grouped under a single resource group in your account, which you can view on the [Azure Portal](https://portal.azure.com). **Note that your specific resource group name, host VM name and host VM password for username "vmadmin" are printed to the screen during deployment. You can store these for your future use, or you can reset the VM's password at a later date via the Azure Portal.**<br/>
 
@@ -78,12 +78,12 @@ For version 1.x and below, a system managed identity is created. You can find th
 
 To allow the host VM to connect to **custom** Azure resources like Storage Account, Batch Account etc. you can use the [Azure Portal](https://docs.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal) or [Azure CLI](https://docs.microsoft.com/en-us/azure/role-based-access-control/role-assignments-cli) to find the managed identity of the host VM (if using Cromwell on Azure version 1.x) or the user-managed identity (if using Cromwell on Azure version 2.x and above) and add it as a Contributor to the required Azure resource.<br/>
 
-![Add Role](/docs/screenshots/add-role.png)
+![Add Role](https://github.com/microsoft/CromwellOnAzure/blob/main/docs/screenshots/add-role.png)
 
 
 For convenience, some configuration files are hosted on your Cromwell on Azure Storage account, in the "configuration" container - `containers-to-mount`, and `cromwell-application.conf`. You can modify and save these file using Azure Portal UI "Edit Blob" option or simply upload a new file to replace the existing one.
 
-![Edit Configuration](/docs/screenshots/edit-config.png)
+![Edit Configuration](https://github.com/microsoft/CromwellOnAzure/blob/main/docs/screenshots/edit-config.png)
 
 
 See [this section in the advanced configuration on details of how to connect a different storage account, batch account, or a private Azure Container Registry](/docs/troubleshooting-guide.md/#Customizing-your-Cromwell-on-Azure-instance).<br/>
@@ -91,7 +91,7 @@ See [this section in the advanced configuration on details of how to connect a d
 
 For these changes to take effect, be sure to restart your Cromwell on Azure VM through the Azure Portal UI or run `sudo reboot`.
 
-![Restart VM](/docs/screenshots/restartVM.png)
+![Restart VM](https://github.com/microsoft/CromwellOnAzure/blob/main/docs/screenshots/restartVM.png)
 
 
 ### Hello World WDL test
