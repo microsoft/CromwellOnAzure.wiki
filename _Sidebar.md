@@ -1,6 +1,8 @@
+To search, expand the Pages section above. 
+
 [**Home**][home]
 <details>
-<summary>Release Notes</summary> 
+<summary>Release Notes and Important Announcements</summary> 
 
  * [4.0.0 LATEST][4.0.0]
 </details>
