@@ -27,6 +27,7 @@ To search, expand the Pages section above.
 <summary>FAQ and Troubleshooting</summary>
 
 * [**Known Issues and Mitigation**][known issues]
+* [**Setup**][setup]
 </details>
 
 
@@ -44,4 +45,4 @@ To search, expand the Pages section above.
 [manage workflow]: https://github.com/microsoft/CromwellOnAzure/wiki/Managing-Your-Workflow
 
 [known issues]: https://github.com/microsoft/CromwellOnAzure/wiki/Known-Issues-and-Mitigation
-
+[setup]: https://github.com/microsoft/CromwellOnAzure/wiki/Setup
