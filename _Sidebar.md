@@ -5,6 +5,7 @@ To search, expand the Pages section above.
 <summary>Release Notes and Announcements</summary> 
 
  * [**4.0.0 LATEST**][4.0.0]
+   * [**Migrating to 4.0.0**][4.0 migration guide]
 </details>
 
 <details>
@@ -39,6 +40,7 @@ To search, expand the Pages section above.
 [home]: https://github.com/microsoft/CromwellOnAzure/wiki
 
 [4.0.0]: https://github.com/microsoft/CromwellOnAzure/wiki/4.0.0-release-notes
+[4.0 migration guide]: https://github.com/microsoft/CromwellOnAzure/wiki/4.0-Migration-Guide
 
 [deploy coa]: https://github.com/microsoft/CromwellOnAzure/wiki/Deploy-your-instance-of-Cromwell-on-Azure
 [build executable]: https://github.com/microsoft/CromwellOnAzure/wiki/Building-the-Deployment-Executable-Yourself
