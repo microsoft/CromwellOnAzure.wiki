@@ -25,6 +25,13 @@ To search, expand the Pages section above.
 </details>
 
 <details>
+<summary>Services</summary>
+
+* [**Cromwell on AKS Instructions and Troubleshooting**][aks]
+* [**[Deprecated] Update MySQL in Cromwell on Azure**][mysql]
+</details>
+
+<details>
 <summary>FAQ and Troubleshooting</summary>
 
 * [**Known Issues and Mitigation**][known issues]
@@ -32,7 +39,6 @@ To search, expand the Pages section above.
 * [**Analysis**][analysis]
 * [**Customizing Your Instance**][customizing]
 * [**Performance & Optimization**][perf]
-* [**Cromwell on AKS Instructions and Troubleshooting**][aks]
 * [**Miscellaneous**][misc]
 </details>
 
@@ -40,21 +46,28 @@ To search, expand the Pages section above.
 [//]: <> (Links in order referenced in menu please)
 [home]: https://github.com/microsoft/CromwellOnAzure/wiki
 
+[//]: <> (Releases)
 [4.0.0]: https://github.com/microsoft/CromwellOnAzure/wiki/4.0.0-release-notes
 [4.0 migration guide]: https://github.com/microsoft/CromwellOnAzure/wiki/4.0-Migration-Guide
 
+[//]: <> (Getting Started)
 [deploy coa]: https://github.com/microsoft/CromwellOnAzure/wiki/Deploy-your-instance-of-Cromwell-on-Azure
 [build executable]: https://github.com/microsoft/CromwellOnAzure/wiki/Building-the-Deployment-Executable-Yourself
 
+[//]: <> (Workflow)
 [example workflow]: https://github.com/microsoft/CromwellOnAzure/wiki/Example-Workflow:-Convert-FASTQ-files-to-uBAM-file
 [common workflows]: https://github.com/microsoft/CromwellOnAzure/wiki/Running-Common-Workflows
 [modify wdl]: https://github.com/microsoft/CromwellOnAzure/wiki/Modifying-WDLs-for-Azure
 [manage workflow]: https://github.com/microsoft/CromwellOnAzure/wiki/Managing-Your-Workflow
 
+[//]: <> (Services)
+[aks]: https://github.com/microsoft/CromwellOnAzure/wiki/Cromwell-on-AKS-Instructions-and-Troubleshooting
+[mysql]: https://github.com/microsoft/CromwellOnAzure/wiki/%5BDeprecated%5D-Update-MySQL-in-Cromwell-on-Azure
+
+[//]: <> (FAQ)
 [known issues]: https://github.com/microsoft/CromwellOnAzure/wiki/Known-Issues-and-Mitigation
 [setup]: https://github.com/microsoft/CromwellOnAzure/wiki/Setup
 [analysis]: https://github.com/microsoft/CromwellOnAzure/wiki/Analysis
 [customizing]: https://github.com/microsoft/CromwellOnAzure/wiki/Customizing-Your-Instance
 [perf]: https://github.com/microsoft/CromwellOnAzure/wiki/Performance-&-Optimization
-[aks]: https://github.com/microsoft/CromwellOnAzure/wiki/Cromwell-on-AKS-Instructions-and-Troubleshooting
 [misc]: https://github.com/microsoft/CromwellOnAzure/wiki/Miscellaneous
