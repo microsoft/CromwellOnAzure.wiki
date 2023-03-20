@@ -5,3 +5,6 @@ If you add a page to this wiki, please make sure to manually update the sidebar,
 ## Contents
 ### [Release Notes and Announcements](https://github.com/microsoft/CromwellOnAzure/wiki/Release-Notes-and-Announcements)
 ### [Getting Started](https://github.com/microsoft/CromwellOnAzure/wiki/Getting-Started)
+### [Running Workflows](https://github.com/microsoft/CromwellOnAzure/wiki/Running-Workflows)
+### [Services]()
+### [FAQ and Troubleshooting]()
