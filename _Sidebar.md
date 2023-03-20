@@ -32,6 +32,7 @@ To search, expand the Pages section above.
 * [**Analysis**][analysis]
 * [**Customizing Your Instance**][customizing]
 * [**Performance & Optimization**][perf]
+* [**Cromwell on AKS Instructions and Troubleshooting**][aks]
 * [**Miscellaneous**][misc]
 </details>
 
@@ -55,4 +56,5 @@ To search, expand the Pages section above.
 [analysis]: https://github.com/microsoft/CromwellOnAzure/wiki/Analysis
 [customizing]: https://github.com/microsoft/CromwellOnAzure/wiki/Customizing-Your-Instance
 [perf]: https://github.com/microsoft/CromwellOnAzure/wiki/Performance-&-Optimization
+[aks]: https://github.com/microsoft/CromwellOnAzure/wiki/Cromwell-on-AKS-Instructions-and-Troubleshooting
 [misc]: https://github.com/microsoft/CromwellOnAzure/wiki/Miscellaneous
