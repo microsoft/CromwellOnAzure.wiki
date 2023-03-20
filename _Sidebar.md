@@ -29,6 +29,7 @@ To search, expand the Pages section above.
 * [**Known Issues and Mitigation**][known issues]
 * [**Setup**][setup]
 * [**Analysis**][analysis]
+* [**Customizing Your Instance**][customizing]
 </details>
 
 
@@ -48,3 +49,4 @@ To search, expand the Pages section above.
 [known issues]: https://github.com/microsoft/CromwellOnAzure/wiki/Known-Issues-and-Mitigation
 [setup]: https://github.com/microsoft/CromwellOnAzure/wiki/Setup
 [analysis]: https://github.com/microsoft/CromwellOnAzure/wiki/Analysis
+[customizing]: https://github.com/microsoft/CromwellOnAzure/wiki/Customizing-Your-Instance
