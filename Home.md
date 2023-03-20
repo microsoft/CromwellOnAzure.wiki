@@ -1,4 +1,6 @@
 Welcome to the CromwellOnAzure wiki!
-Full Docs coming soon
 
-If you add a page to this wiki, please make sure to manually update the sidebar and add your page to an appropriate section. 
+If you add a page to this wiki, please make sure to manually update the sidebar, add your page to an appropriate section, and update the corresponding landing page. 
+
+## Contents
+### [Release Notes and Announcements](https://github.com/microsoft/CromwellOnAzure/wiki/Release-Notes-and-Announcements)
