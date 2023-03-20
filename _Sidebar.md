@@ -2,7 +2,7 @@ To search, expand the Pages section above.
 
 [**Home**][home]
 <details>
-<summary>Release Notes and Important Announcements</summary> 
+<summary>Release Notes and Announcements</summary> 
 
  * [**4.0.0 LATEST**][4.0.0]
 </details>
@@ -23,6 +23,11 @@ To search, expand the Pages section above.
 * [**Managing your workflow**][manage workflow]
 </details>
 
+<details>
+<summary>FAQ and Troubleshooting</summary>
+
+* [**Known Issues and Mitigation**][known issues]
+</details>
 
 
 [//]: <> (Links in order referenced in menu please)
@@ -37,3 +42,6 @@ To search, expand the Pages section above.
 [common workflows]: https://github.com/microsoft/CromwellOnAzure/wiki/Running-Common-Workflows
 [modify wdl]: https://github.com/microsoft/CromwellOnAzure/wiki/Modifying-WDLs-for-Azure
 [manage workflow]: https://github.com/microsoft/CromwellOnAzure/wiki/Managing-Your-Workflow
+
+[known issues]: https://github.com/microsoft/CromwellOnAzure/wiki/Known-Issues-and-Mitigation
+
