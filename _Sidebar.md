@@ -31,6 +31,7 @@ To search, expand the Pages section above.
 * [**Analysis**][analysis]
 * [**Customizing Your Instance**][customizing]
 * [**Performance & Optimization**][perf]
+* [**Miscellaneous**][misc]
 </details>
 
 
@@ -52,3 +53,4 @@ To search, expand the Pages section above.
 [analysis]: https://github.com/microsoft/CromwellOnAzure/wiki/Analysis
 [customizing]: https://github.com/microsoft/CromwellOnAzure/wiki/Customizing-Your-Instance
 [perf]: https://github.com/microsoft/CromwellOnAzure/wiki/Performance-&-Optimization
+[misc]: https://github.com/microsoft/CromwellOnAzure/wiki/Miscellaneous
