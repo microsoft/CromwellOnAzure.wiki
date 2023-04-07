@@ -57,12 +57,11 @@ Prepare, start or abort a workflow using instructions [here](docs/managing-your-
 
 Once deployed, Cromwell on Azure configures the following Azure resources:
 
-* [Host VM](https://azure.microsoft.com/en-us/services/virtual-machines/) - runs [Ubuntu 18.04 LTS](https://github.com/microsoft/CromwellOnAzure/blob/421ccd163bfd53807413ed696c0dab31fb2478aa/src/deploy-cromwell-on-azure/Configuration.cs#L16) and [Docker Compose with four containers](https://github.com/microsoft/CromwellOnAzure/blob/master/src/deploy-cromwell-on-azure/scripts/docker-compose.yml) (Cromwell, MySQL, TES, TriggerService).  [Blobfuse](https://github.com/Azure/azure-storage-fuse) is used to mount the default storage account as a local file system available to the four containers.  Also created are an OS and data disk, network interface, public IP address, virtual network, and network security group. [Learn more](https://docs.microsoft.com/en-us/azure/virtual-machines/linux/)
-* *Optional* [Azure Kubernetes Service](https://learn.microsoft.com/en-us/azure/aks/intro-kubernetes) - if `--useaks true` is specified, CoA will be deployed on AKS instead of a host VM.  [Learn more](docs/coa-aks.md)
+* [Azure Kubernetes Service](https://learn.microsoft.com/en-us/azure/aks/intro-kubernetes) - runs Cromwell and TES and ancillary required containers [Learn more](docs/coa-aks.md)
 * [Batch account](https://docs.microsoft.com/en-us/azure/batch/) - The Azure Batch account is used by TES to spin up the virtual machines that run each task in a workflow.  After deployment, create an Azure support request to increase your core quotas if you plan on running large workflows.  [Learn more](https://docs.microsoft.com/en-us/azure/batch/batch-quota-limit#resource-quotas)
 * [Storage account](https://docs.microsoft.com/en-us/azure/storage/) - The Azure Storage account is mounted to the host VM using [blobfuse](https://github.com/Azure/azure-storage-fuse), which enables [Azure Block Blobs](https://docs.microsoft.com/en-us/rest/api/storageservices/understanding-block-blobs--append-blobs--and-page-blobs) to be mounted as a local file system available to the four containers running in Docker. By default, it includes the following Blob containers - `configuration`, `cromwell-executions`, `cromwell-workflow-logs`, `inputs`, `outputs`, and `workflows`.
 * [Application Insights](https://docs.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview) - This contains logs from TES and the Trigger Service to enable debugging.
-* [Cosmos DB](https://docs.microsoft.com/en-us/azure/cosmos-db/introduction) - This database is used by TES, and includes information and metadata about each TES task that is run as part of a workflow.
+* [Azure Database for PostgreSQL - Flexible Server](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview) - one database is created for Cromwell and another database is created for TES, which includes information and metadata about each TES task that is run as part of a workflow.
 
 ![Cromwell-On-Azure](https://github.com/microsoft/CromwellOnAzure/blob/main/docs/screenshots/cromwellonazure.png)
 
@@ -74,20 +73,11 @@ You can [follow these steps](/docs/troubleshooting-guide.md/#Use-input-data-file
 
 Cromwell on Azure uses [managed identities](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview) to allow the host VM to connect to Azure resources in a simple and secure manner.  
 
-At the time of installation, a managed identity is created and associated with the host VM. 
+At the time of installation, a user-assigned managed identity is used for IAM between Cromwell, TES, and the Azure resources. 
 
-**Cromwell on Azure version 2.x**
-
-Since version 2.0, a user managed identity is created with the name `{resource-group-name}-identity` in the deployment resource group.
-
-**Cromwell on Azure version 1.x**
-
-For version 1.x and below, a system managed identity is created. You can find the identity via the Azure Portal by searching for the VM name in Azure Active Directory, under "All Applications". Or you may use Azure CLI `show` command as described [here](https://docs.microsoft.com/en-us/cli/azure/vm/identity?view=azure-cli-latest#az-vm-identity-show).
-
-To allow the host VM to connect to **custom** Azure resources like Storage Account, Batch Account etc. you can use the [Azure Portal](https://docs.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal) or [Azure CLI](https://docs.microsoft.com/en-us/azure/role-based-access-control/role-assignments-cli) to find the managed identity of the host VM (if using Cromwell on Azure version 1.x) or the user-managed identity (if using Cromwell on Azure version 2.x and above) and add it as a Contributor to the required Azure resource.<br/>
+To allow TES to connect to **custom** Azure resources like another Storage Account you can use the [Azure Portal](https://docs.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal) or [Azure CLI](https://docs.microsoft.com/en-us/azure/role-based-access-control/role-assignments-cli) the user-managed identity and add it as a Contributor to the required Azure resource.<br/>
 
 ![Add Role](https://github.com/microsoft/CromwellOnAzure/blob/main/docs/screenshots/add-role.png)
-
 
 For convenience, some configuration files are hosted on your Cromwell on Azure Storage account, in the "configuration" container - `containers-to-mount`, and `cromwell-application.conf`. You can modify and save these file using Azure Portal UI "Edit Blob" option or simply upload a new file to replace the existing one.
 
