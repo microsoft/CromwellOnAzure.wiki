@@ -8,7 +8,8 @@
    3. `Owner` of the resource group. *Note: you must specify the resource group name during deployment with this level of access.*
    4.  Note: if you only have `Service Administrator` as a role assignment, please assign yourself as `Owner` of the subscription.
 3. Install the [Azure Command Line Interface (az cli)](https://docs.microsoft.com/en-us/cli/azure/?view=azure-cli-latest), a command line experience for managing Azure resources.
-4. Run `az login` to authenticate with Azure.
+4. Install [Helm](https://helm.sh/), a package manager for Kubernetes
+5. Run `az login` to authenticate with Azure.
 
 
 ### Download the deployment executable
