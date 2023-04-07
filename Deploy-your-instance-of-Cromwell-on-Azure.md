@@ -50,7 +50,7 @@ deploy-cromwell-on-azure-win.exe --SubscriptionId 00000000-0000-0000-0000-000000
 
 A [test workflow](#Hello-World-WDL-test) is run to ensure successful deployment. If your [Batch account does not have enough resource quotas](https://docs.microsoft.com/en-us/azure/batch/batch-quota-limit#resource-quotas), you will see the error while deploying. You can request more quotas by following [these instructions](https://docs.microsoft.com/en-us/azure/batch/batch-quota-limit#increase-a-quota).
 
-Deployment, including a small test workflow can take up to 25 minutes to complete. **At installation, a user is created to allow managing the host VM with username "vmadmin". The password is randomly generated and shown during installation. You may want to save the username, password and resource group name to allow for advanced debugging later.**
+Deployment, including a small test workflow can take up to 25 minutes to complete.
 
 Prepare, start or abort a workflow using instructions [here](docs/managing-your-workflow.md).
 
@@ -86,11 +86,6 @@ For convenience, some configuration files are hosted on your Cromwell on Azure S
 
 
 See [this section in the advanced configuration on details of how to connect a different storage account, batch account, or a private Azure Container Registry](/docs/troubleshooting-guide.md/#Customizing-your-Cromwell-on-Azure-instance).<br/>
-
-
-For these changes to take effect, be sure to restart your Cromwell on Azure VM through the Azure Portal UI or run `sudo reboot`.
-
-![Restart VM](https://github.com/microsoft/CromwellOnAzure/blob/main/docs/screenshots/restartVM.png)
 
 
 ### Hello World WDL test
