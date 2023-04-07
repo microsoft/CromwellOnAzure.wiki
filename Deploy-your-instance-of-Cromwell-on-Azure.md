@@ -5,7 +5,7 @@
 2. You must have the proper [Azure role assignments](https://docs.microsoft.com/en-us/azure/role-based-access-control/overview) to deploy Cromwell on Azure.  To check your current role assignments, please follow [these instructions](https://docs.microsoft.com/en-us/azure/role-based-access-control/check-access).  You must have one of the following combinations of [role assignments](https://docs.microsoft.com/en-us/azure/role-based-access-control/built-in-roles):
    1. `Owner` of the subscription<br/>
    2. `Contributor` and `User Access Administrator` of the subscription
-   3. `Owner` of the resource group. *Note: this level of access will result in a warning during deployment, and will not use the latest VM pricing data.</i>  [Learn more](/docs/troubleshooting-guide.md/#How-are-Batch-VMs-selected-to-run-tasks-in-a-workflow?).  Also, you must specify the resource group name during deployment with this level of access (see below).*
+   3. `Owner` of the resource group. *Note: you must specify the resource group name during deployment with this level of access.*
    4.  Note: if you only have `Service Administrator` as a role assignment, please assign yourself as `Owner` of the subscription.
 3. Install the [Azure Command Line Interface (az cli)](https://docs.microsoft.com/en-us/cli/azure/?view=azure-cli-latest), a command line experience for managing Azure resources.
 4. Run `az login` to authenticate with Azure.
@@ -24,6 +24,8 @@ Download the required executable from [Releases](https://github.com/microsoft/Cr
       1.  This can be obtained by navigating to the [subscriptions blade in the Azure portal](https://portal.azure.com/#blade/Microsoft_Azure_Billing/SubscriptionsBlade)
    1. `RegionName` (**required**)
       1. Specifies the region you would like to use for your Cromwell on Azure instance. To find a list of all available regions, run `az account list-locations` on the command line or in PowerShell and use the desired region's "name" property for `RegionName`.
+   1. `HelmBinaryPath` (**required**)
+      1. Location of the [Helm](https://helm.sh/) binary path on your machine (e.g. /usr/local/bin/helm or C:\ProgramData\chocolatey\bin\helm.exe).
    1. `MainIdentifierPrefix` (*optional*)
       1. This string will be used to prefix the name of your Cromwell on Azure resource group and associated resources. If not specified, the default value of "coa" followed by random characters is used as a prefix for the resource group and all Azure resources created for your Cromwell on Azure instance. After installation, you can search for your resources using the `MainIdentifierPrefix` value.<br/>
    1. `ResourceGroupName` (*optional*, **required** when you only have owner-level access of the *resource group*)
