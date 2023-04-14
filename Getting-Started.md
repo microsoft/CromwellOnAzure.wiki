@@ -7,5 +7,5 @@
 
 
 [deploy coa]: https://github.com/microsoft/CromwellOnAzure/wiki/Deploy-your-instance-of-Cromwell-on-Azure
-[deploy private coa]: [Setting-up-private-networking-for-Cromwell-on-Azure](https://github.com/microsoft/CromwellOnAzure/wiki/Setting-up-private-networking-for-Cromwell-on-Azure)
+[deploy private coa]: https://github.com/microsoft/CromwellOnAzure/wiki/Setting-up-private-networking-for-Cromwell-on-Azure
 [build executable]: https://github.com/microsoft/CromwellOnAzure/wiki/Building-the-Deployment-Executable-Yourself
