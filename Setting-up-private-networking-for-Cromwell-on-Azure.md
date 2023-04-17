@@ -1,4 +1,4 @@
-The following are instructions on how to setup a virtual network, and azure container registry to run Cromwell on Azure with private networking so that no components have public IP addresses, all traffic is routed through the virtual network or private endpoints. 
+The following are instructions on how to setup a resource group, with storage account, virtual network, and azure container registry to run Cromwell on Azure with private networking so that no components have public IP addresses, all traffic is routed through the virtual network or private endpoints. 
 
 
 ### 0. Set variables and create Resource group:
