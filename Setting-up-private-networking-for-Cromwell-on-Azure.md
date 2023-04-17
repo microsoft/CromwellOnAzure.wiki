@@ -44,7 +44,7 @@ The following are instructions on how to setup a resource group, with storage ac
         --disable-private-link-service-network-policies true
     ```
 
-### 2. Provision a VM to run the CoA deployer. Since the CoA VM will not have direct internet access, we need to create a temporary jumpbox on the virtal network with a public IP address so the deployer can have ssh access to the CoA VM.
+### 2. Provision a VM to run the CoA deployer. Since the CoA deployment will not have direct internet access, we need to create a temporary jumpbox on the virtal network with a public IP address so the deployer can have ssh access to the CoA deployment.
 
     ```
     az vm create -n PrivateDeployerVM3 -g $resource_group_name --vnet-name $vnet_name --subnet vmsubnet --image canonical:0001-com-ubuntu-server-jammy:22_04-lts-gen2:latest --admin-username azureuser --generate-ssh-keys
@@ -73,7 +73,7 @@ The following are instructions on how to setup a resource group, with storage ac
     ```
   
 
-### 4. Create CosmosDb and Storage Account to be used by CoA without public access, and establish private endpoints with virtual network we already created.
+### 4. Create Storage Account to be used by CoA without public access, and establish private endpoints with virtual network we already created.
     ```
     az storage account create --name $storage_account_name --resource-group $resource_group_name --allow-blob-public-access false
 
