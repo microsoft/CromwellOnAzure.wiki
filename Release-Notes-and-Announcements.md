@@ -1,6 +1,6 @@
 # Release Notes and Announcements Landing Page
 
-### All release notes prior to 4.2.0 can be found [here](https://github.com/microsoft/CromwellOnAzure/tree/main/docs/release-notes).
+### All release notes prior to 4.3.0 can be found [here](https://github.com/microsoft/CromwellOnAzure/tree/main/docs/release-notes).
 
 #### Release Notes
 * [4.3.0 LATEST][4.3.0]
