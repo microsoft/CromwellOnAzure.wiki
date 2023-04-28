@@ -53,7 +53,7 @@ az vm create -n PrivateDeployerVM3 -g $resource_group_name --vnet-name $vnet_nam
 ### 3. SSH into the deployer VM we created
 
 ```
-ssh azureuser@{public-ip}
+ssh azureuser@$(az vm show -d -g $resource_group_name -n $vnet_name_private --query publicIps -o tsv)
     
     
 // Install AZ CLI
@@ -69,7 +69,6 @@ az login
 
 az account set --subscription $subscription
     
-batchsubnetid=$(az network vnet subnet show --resource-group $resource_group_name --vnet-name $vnet_name --name batchnodessubnet --query id --output tsv)
 ```
   
 
@@ -169,6 +168,7 @@ sudo apt-get install helm
 
 version=4.2.0
 coa_identifier=vsmp
+batchsubnetid=$(az network vnet subnet show --resource-group $resource_group_name --vnet-name $vnet_name --name batchnodessubnet --query id --output tsv)
     
 //Download the installer
 
@@ -193,7 +193,7 @@ export AzureServicesAuthConnectionString="RunAs=Developer;DeveloperTool=AzureCli
         --HelmBinaryPath /usr/sbin/helm
 ```
 
-### 6. Update wdl and Managed identity access to run test workflow
+### 6. Update wdl
 ```
 
 //[Use private Docker containers hosted on Azure](https://github.com/microsoft/CromwellOnAzure/blob/develop/docs/troubleshooting-guide.md#use-private-docker-containers-hosted-on-azure)
@@ -250,4 +250,13 @@ az network private-endpoint dns-zone-group create \
     --name "MyPrivateZoneGroup" \
     --private-dns-zone $zoneName \
     --zone-name "myzone" 
+```
+
+### For CoA revisions prior to 4.2 please add the following. 
+
+### 6. Update Managed identity access to run test workflow
+```
+    // Add Network Contributor as Resource Group [issue 450](https://github.com/microsoft/CromwellOnAzure/issues/450)
+    Add MI of CoA VM Network Contributor RBAC at the Resource Group it fixes this issues
+    Restart CoA VM
 ```
