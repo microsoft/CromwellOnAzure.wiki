@@ -6,7 +6,7 @@
 
 ### Step 2
  - Cromwell interprets the workflow and uses the [TES](https://github.com/microsoft/ga4gh-tes) backend (hosted on AKS) to execute tasks on Azure Batch
- - Cromwell and TES use PostgreSQL on Azure their main databases
+ - Cromwell and TES use Azure Database for PostgreSQL for their respective databases
 
 #### Step 2.5
 
