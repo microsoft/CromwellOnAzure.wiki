@@ -1,12 +1,11 @@
 ![Architecture Diagram for Cromwell on Azure](https://github.com/microsoft/CromwellOnAzure/blob/main/docs/screenshots/ArchitectureDiagram.png)
 
-Quick and Dirty
 ### Step 1 
- - Workflow calls Cromwell on Azure (hosted on AKS) directly using REST API OR 
- - Workflow is uploaded to Azure Storage container, kicking off the Trigger Service (hosted on AKS) which calls Cromwell on Azure (hosted on AKS)
+ - Client calls Cromwell (hosted on AKS) directly using REST API, or
+ - Client uploads the workflow and trigger file to the Azure Storage container, kicking off the Trigger Service (hosted on AKS) which calls Cromwell on Azure (hosted on AKS)
 
 ### Step 2
- - CoA's backend is [TES](https://github.com/microsoft/ga4gh-tes/tree/main) (hosted on AKS) 
+ - CoA's backend is [TES](https://github.com/microsoft/ga4gh-tes) (hosted on AKS) 
  - TES sends tasks to Azure Batch to break up and run the workflow
 
 #### Step 2.5
