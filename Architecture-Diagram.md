@@ -6,9 +6,10 @@
 
 ### Step 2
  - Cromwell interprets the workflow and uses the [TES](https://github.com/microsoft/ga4gh-tes) backend (hosted on AKS) to execute tasks on Azure Batch
+ - Cromwell and TES use PostgreSQL on Azure their main databases
 
 #### Step 2.5
- - CoA and TES use PostgreSQL on Azure as its database to store TesTasks as JSON
+
  - TriggerService and TES both sends logs/is monitored by Application Insights
 
 ### Step 3
