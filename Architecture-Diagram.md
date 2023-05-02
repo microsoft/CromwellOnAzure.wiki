@@ -13,7 +13,7 @@
  - TriggerService and TES both sends logs/is monitored by Application Insights
 
 ### Step 3
- - Azure Batch has one pool / one node per task (allowing each task to run sandboxed in parallel)
+ - Azure Batch has one node per task (allowing each task to run sandboxed in parallel)
  - Azure Batch nodes will pull images from ACR (or external container registries) as defined in your WDL/CDL
  - Azure Batch has its own Azure Storage for its lifetime
 
