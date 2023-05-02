@@ -5,8 +5,7 @@
  - Client uploads the workflow and trigger file to the Azure Storage container, kicking off the Trigger Service (hosted on AKS) which calls Cromwell on Azure (hosted on AKS)
 
 ### Step 2
- - CoA's backend is [TES](https://github.com/microsoft/ga4gh-tes) (hosted on AKS) 
- - TES sends tasks to Azure Batch to break up and run the workflow
+ - Cromwell interprets the workflow and uses the [TES](https://github.com/microsoft/ga4gh-tes) backend (hosted on AKS) to sends execute tasks on Azure Batch
 
 #### Step 2.5
  - CoA and TES use PostgreSQL on Azure as its database to store TesTasks as JSON
