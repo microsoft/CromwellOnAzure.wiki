@@ -14,6 +14,7 @@ To search, expand the Pages section above.
 * [**Deploy Cromwell on Azure**][deploy coa]
 * [**Deploy Private Cromwell on Azure**][deploy private coa]
 * [**Building the Deployment Executable Yourself**][build executable]
+* [**Architecture Diagram**][diagram]
 </details>
 
 <details>
@@ -55,6 +56,7 @@ To search, expand the Pages section above.
 [deploy coa]: https://github.com/microsoft/CromwellOnAzure/wiki/Deploy-your-instance-of-Cromwell-on-Azure
 [deploy private coa]: https://github.com/microsoft/CromwellOnAzure/wiki/Setting-up-private-networking-for-Cromwell-on-Azure
 [build executable]: https://github.com/microsoft/CromwellOnAzure/wiki/Building-the-Deployment-Executable-Yourself
+[diagram]: https://github.com/microsoft/CromwellOnAzure/wiki/Architecture-Diagram
 
 [//]: <> (Workflow)
 [example workflow]: https://github.com/microsoft/CromwellOnAzure/wiki/Example-Workflow:-Convert-FASTQ-files-to-uBAM-file
