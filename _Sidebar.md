@@ -15,6 +15,7 @@ To search, expand the Pages section above.
 * [**Deploy Private Cromwell on Azure**][deploy private coa]
 * [**Building the Deployment Executable Yourself**][build executable]
 * [**Architecture Diagram**][diagram]
+* [Using cromshell with CoA](https://github.com/microsoft/CromwellOnAzure/wiki/Using-cromshell-with-Cromwell-on-Azure-(kubectl-port-forwarding))
 </details>
 
 <details>
