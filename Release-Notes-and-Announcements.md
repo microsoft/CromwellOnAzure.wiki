@@ -1,7 +1,7 @@
 # Release Notes and Announcements Landing Page
 
 #### Release Notes
-* [4.2.0 LATEST][[4.2.0](https://github.com/microsoft/CromwellOnAzure/wiki/4.2.0-release-notes)]
+* [4.2.0 LATEST](https://github.com/microsoft/CromwellOnAzure/wiki/4.2.0-release-notes)]
 #### Other
 * [Migrating to 4.0.0][4.0 migration guide]
 
