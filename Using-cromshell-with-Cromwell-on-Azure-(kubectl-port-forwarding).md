@@ -4,6 +4,7 @@ Cromwell provides a [REST API](https://cromwell.readthedocs.io/en/stable/api/RES
 * WSL, Linux, OS X terminal, or Powershell environment
 * Azure CLI installed/logged in, [installation](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli)
 * kubectl CLI, [installation](https://learn.microsoft.com/en-us/azure/aks/tutorial-kubernetes-deploy-cluster?tabs=azure-cli#install-the-kubernetes-cli)
+** See [OS X kubectl install](https://kubernetes.io/docs/tasks/tools/install-kubectl-macos/) for ARM M1 OS X machines
 * Azure Subscription ID, resource-group, and Kubernetes Service resource name
 * (optional) tenant domain name if you are in a multi-tenant setup
 
