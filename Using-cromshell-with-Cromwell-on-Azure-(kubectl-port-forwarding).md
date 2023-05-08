@@ -10,12 +10,12 @@ Cromwell provides a [REST API](https://cromwell.readthedocs.io/en/stable/api/RES
 
 ## Setting up/authenticating kubectl
 1. Use `az login` or `az login --tenant "example.onmicrosoft.com"` to authenticate.
-2. Next authenticate to your Kubernetes instance, note this will overwrite your kubectl config
+2. Next authenticate to your Kubernetes instance, note this will overwrite your current kubectl config
 ```bash
 AZURE_SUBSCRIPTION_ID="12345678-1234-1234-1234-123456789012"
 AZURE_RESOURCE_GROUP_NAME="cromwell-orange-rg"
 AZURE_AKS_NAME="cromwell-0dd78956caae"
-az aks get-credentials --resource-group $AZURE_RESOURCE_GROUP_NAME --name $AZURE_AKS_NAME --subscription $AZURE_SUBSCRIPTION_ID--file ~/.kube/config
+az aks get-credentials --resource-group $AZURE_RESOURCE_GROUP_NAME --name $AZURE_AKS_NAME --subscription $AZURE_SUBSCRIPTION_ID --file ~/.kube/config
 ```
 3. Confirm that your kubectl can talk to the resources you expect:
 ```bash
@@ -27,15 +27,16 @@ tes        ClusterIP   10.1.4.225   <none>        80/TCP     30d
 4. Double check that the pod names that you see exactly match what you expect from the Azure portal. If these numbers don't match you might be connected to the wrong tenant, resource-group, or subscription. 
 
 ## Setup port-forwarding
-Run `kubectl port-forward -n coa svc/cromwell 8000:8000` to port forward the Cromwell REST API (defaults to port 8000 in CoA) to your localhost port 8000. Now if you open up a browser to [http://localhost:8000](http://localhost:8000) you'll be presented with the Swagger page for the Cromwell server.
+Run `kubectl port-forward -n coa svc/cromwell 8000:8000` to port forward the Cromwell REST API (defaults to port 8000 in CoA) to your localhost port 8000. The kubectl command needs to stay running (and actively forwarding) connections the entire time you want to use the Cromwell REST API/cromshell. So, leave it running in another terminal window (and use the bash loop below to restart it if anything goes wrong).
+
+Now if you open up a browser to [http://localhost:8000](http://localhost:8000) you'll be presented with the Swagger page for the Cromwell server.
 
 This command is documented here [kubectl docs](https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands#port-forward)
 
 ### Test that everything works
 You can also test that everything works by using curl (and jq):
 ```bash
-curl -s -X POST "http://localhost:8000/api/workflows/v1/query" -H "accept: application/json" -H "Content-Type: applicatio
-n/json" -d "[{\"status\":\"Running\"},{\"status\":\"Submitted\"}]" | jq
+curl -s -X POST "http://localhost:8000/api/workflows/v1/query" -H "accept: application/json" -H "Content-Type: application/json" -d "[{\"status\":\"Running\"},{\"status\":\"Submitted\"}]" | jq
 ```
 ```json
 {
