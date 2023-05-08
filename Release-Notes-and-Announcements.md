@@ -1,5 +1,5 @@
 ## Release Notes
-* [4.2.0 LATEST](https://github.com/microsoft/CromwellOnAzure/wiki/4.2.0-release-notes)
+* [4.2.0 (latest release)](https://github.com/microsoft/CromwellOnAzure/wiki/4.2.0-release-notes)
 ## Other
 * [Migrating to 4.0.0][4.0 migration guide]
 
