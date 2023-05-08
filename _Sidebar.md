@@ -15,7 +15,6 @@ To search, expand the Pages section above.
 * [**Deploy Private Cromwell on Azure**][deploy private coa]
 * [**Building the Deployment Executable Yourself**][build executable]
 * [**Architecture Diagram**][diagram]
-* [**Using cromshell with CoA**](https://github.com/microsoft/CromwellOnAzure/wiki/Using-cromshell-with-Cromwell-on-Azure-(kubectl-port-forwarding))
 </details>
 
 <details>
@@ -25,6 +24,7 @@ To search, expand the Pages section above.
 * [**Running Common Workflows**][common workflows]
 * [**Modifying WDLs for Azure**][modify wdl]
 * [**Managing your workflow**][manage workflow]
+* [**Using cromshell with CoA**][cromshell]
 </details>
 
 <details>
@@ -64,6 +64,7 @@ To search, expand the Pages section above.
 [common workflows]: https://github.com/microsoft/CromwellOnAzure/wiki/Running-Common-Workflows
 [modify wdl]: https://github.com/microsoft/CromwellOnAzure/wiki/Modifying-WDLs-for-Azure
 [manage workflow]: https://github.com/microsoft/CromwellOnAzure/wiki/Managing-Your-Workflow
+[cromshell]: https://github.com/microsoft/CromwellOnAzure/wiki/Using-cromshell-with-Cromwell-on-Azure-(kubectl-port-forwarding)
 
 [//]: <> (Services)
 [aks]: https://github.com/microsoft/CromwellOnAzure/wiki/Cromwell-on-AKS-Instructions-and-Troubleshooting
