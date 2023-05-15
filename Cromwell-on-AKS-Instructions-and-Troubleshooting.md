@@ -39,6 +39,21 @@ For troubleshooting any of the CoA services, you can login directly to the pods 
 
     `kubectl exec --namespace coa --stdin --tty tes-68d6dc4789-mvvwj -- /bin/bash`
 
+#### Script for connecting to the current coa cromwell or tes node
+
+If you need to frequently connect to a changing tes or cromwell pod. You can use this script to automatically retrieve the (first) pod name and connect to it. 
+
+```bash
+# Pick one of these lines (or use CROMWELL_POD_NAME and TES_POD_NAME)
+# Cromwell pod name:
+POD_NAME=$(kubectl get pods -n coa -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{end}' | grep "cromwell-")
+# TES pod name:
+POD_NAME=$(kubectl get pods -n coa -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{end}' | grep "tes-")
+
+# Now you can SSH to the pod to troubleshoot with:
+kubectl exec --namespace coa --stdin --tty $POD_NAME -- /bin/bash
+```
+
 ### Updating settings and environment variables.
 
 For VM based CoA deployments, you can ssh into the VM host, update the environment files, and restart the VM.
