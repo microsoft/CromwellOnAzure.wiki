@@ -94,7 +94,7 @@ az storage account network-rule add --resource-group $resource_group_name --acco
 ### 4. Provision Azure Container Registry
 
 ```
-// Instal docker if not on machine
+// Install docker if not on machine
 
 sudo apt  install docker.io
 sudo usermod -aG docker azureuser
@@ -122,7 +122,7 @@ az acr import \
       --source mcr.microsoft.com/mirror/docker/library/ubuntu:22.04 \
       --image ubuntu:22.04
     
-az acr update --name $mycontainerregistry --public-network-enabled false
+az acr update --name $mycontainerregistry --public-network-enabled false --admin-enabled true
     
   
 acrID="/subscriptions/$subscription/resourceGroups/$resource_group_name/providers/Microsoft.ContainerRegistry/registries/$mycontainerregistry"
@@ -196,7 +196,7 @@ export AzureServicesAuthConnectionString="RunAs=Developer;DeveloperTool=AzureCli
 ### 6. Update wdl
 ```
 
-//[Use private Docker containers hosted on Azure](https://github.com/microsoft/CromwellOnAzure/blob/develop/docs/troubleshooting-guide.md#use-private-docker-containers-hosted-on-azure)
+//[Use private Docker containers hosted on Azure](https://github.com/microsoft/CromwellOnAzure/wiki/Customizing-Your-Instance#use-private-docker-containers-hosted-on-azure)
     
     //Update path of container in test.wdl ($storage_account_name/inputs.test.wdl)  [issue 585](https://github.com/microsoft/CromwellOnAzure/issues/585)  
 
