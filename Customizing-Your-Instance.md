@@ -180,8 +180,29 @@ To allow the host VM to read prices and information about types of machines avai
 For these changes to take effect, be sure to restart your Cromwell on Azure VM through the Azure Portal UI or run `sudo reboot`. or run `sudo reboot`.
 
 ### Use private Docker containers hosted on Azure
-Cromwell on Azure supports private Docker images for your WDL tasks hosted on [Azure Container Registry or ACR](https://docs.microsoft.com/en-us/azure/container-registry/).
-To allow the host VM to use an ACR, [add the VM identity as a Contributor](../README.md/#Connect-to-existing-Azure-resources-I-own-that-are-not-part-of-the-Cromwell-on-Azure-instance-by-default) to the Container Registry via the Azure Portal or Azure CLI.  Also, set "Admin user" to "Enabled" in the ACR's "Access keys" section in the Azure Portal.<br/>
+Cromwell on Azure supports private Docker images for your WDL tasks hosted on [Azure Container Registry or ACR](https://docs.microsoft.com/en-us/azure/container-registry/). You can choose between two access modes for authenticating to your Azure Container Registry (ACR). 
+1. Enabling anonymous pull access to your ACR (the easiest way to get started)
+2. Setting up authentication using the Cromwell on Azure managed identity
+
+#### (1) Enabling public access to your ACR
+Cromwell on Azure will pull your images via anonymous pull access, see [Make your container registry content publicly available](https://learn.microsoft.com/en-us/azure/container-registry/anonymous-pull-access) for more information. To enable this for your CoA deployment:
+1. Ensure you are logged into the Azure cli, `az login` or `az login --tenant mytenant.domain.name`
+2. Enable anonymous pull access for each ACR you need CoA to access, `az acr update --name myACRName --anonymous-pull-enabled`
+
+#### (2) Setting up authentication to your ACR using the CoA managed identity
+Cromwell on Azure will authenticate access to your ACR using its managed identity. Note that as of CoA <4.3/4.4 CoA will use a docker-in-docker mode to run your docker images so you will need to supply a deployment parameter to update your CoA deployment. This requirement is likely to go away in future versions of CoA. Before beginning note your CoA managed name. The managed identity is the resource created in your CoA deployment. If you want multiple CoA deployments to access your ACR you will need to repeat these steps for each CoA deployment/each ACR you want access to.
+
+1. Add the CoA managed identity to your Azure Container Registry. See this tutorial for how to perform role assignments, [Assign Azure roles using the Azure portal](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal). You can do this in the Azure Portal or via the Azure CLI. The steps here are roughly:
+    1. Go to the Azure Container Registry in the Azure Portal
+    2. Select `Access control (IAM)` and click `Add`, `Add role assignment`
+    3. Select `Contributor` from the `Privileged administrator roles` (note the default is `Job function roles`, so you won't see `Contributor`)
+    4. Hit next and then click `Select members` and add the name of your managed identity
+    5. Click next and make sure that you are able to successfully add the managed identity as a `Contributor`
+2. Go to your ACR in the Auzre Portal and select `Access keys` (under Settings). And make sure `Admin user` is set to "Enabled"
+3. Next you will need to add a default docker image to run your docker images in. This is a bit of a hold over, but if this is not done you may see errors such as `/usr/local/bin/docker-entrypoint.sh: exec: line 61: /bin/bash: not found` when you attempt to run your jobs.
+    1. Create the docker image from [CoA dockerfile](https://github.com/microsoft/CromwellOnAzure/blob/main/src/deploy-cromwell-on-azure/samples/docker-dockerfile)
+    2. Upload the generated docker image to your private ACR. Make a note of the image name, it should be of the form `{acr_hostname}.azurecr.io/{image_name}`
+    3. Run the CoA deployer with `--update true --DockerInDockerImageName {acr_hostname}.azurecr.io/{image_name}`. This should configure your CoA instance to use this default docker image. 
 
 ### Configure my Cromwell on Azure instance to always use dedicated batch VMs to avoid getting preempted
 By default, your workflows will run on low priority Azure batch nodes.<br/>
