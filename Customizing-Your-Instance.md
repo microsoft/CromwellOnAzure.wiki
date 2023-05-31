@@ -203,6 +203,11 @@ Cromwell on Azure will authenticate access to your ACR using its managed identit
     1. Create the docker image from [CoA dockerfile](https://github.com/microsoft/CromwellOnAzure/blob/main/src/deploy-cromwell-on-azure/samples/docker-dockerfile)
     2. Upload the generated docker image to your private ACR. Make a note of the image name, it should be of the form `{acr_hostname}.azurecr.io/{image_name}`
     3. Run the CoA deployer with `--update true --DockerInDockerImageName {acr_hostname}.azurecr.io/{image_name}`. This should configure your CoA instance to use this default docker image. 
+    4. You can validate that this worked by going to the `tes` kubernettes workload, looking for the value of `NodeImages__Docker` in your YAML. Or you can retrieve this value by first setting up your kubectl environment (see [here](https://github.com/microsoft/CromwellOnAzure/wiki/Cromwell-on-AKS-Instructions-and-Troubleshooting#logs-and-troubleshooting)), and then running `kubectl get deployment.apps tes -n coa -o yaml | grep -A 1 NodeImages__Docker` which should give you something like:
+```bash
+        - name: NodeImages__Docker
+          value: cromwellonazuretestacr.azurecr.io/docker/docker:01
+```
 
 ### Configure my Cromwell on Azure instance to always use dedicated batch VMs to avoid getting preempted
 By default, your workflows will run on low priority Azure batch nodes.<br/>
