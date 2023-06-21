@@ -103,3 +103,6 @@ externalSasContainers:
 To add new storage accounts, please update the aksValues.yaml according to the above template and run the update.
 
 The default storage account will be mounted using either the internalContainersMIAuth or internalContainersKeyVaultAuth depending on if the CrossSubscriptionAKSDeployment flag was used during deployment.
+
+### I'm getting "User "<my account>" cannot list resource <some resource> in API group "" at the cluster scope. '<my account>' does not have the required Kubernetes permissions to view this resource. Ensure you have the correct role/role binding for this user or group.
+This is likely related to the deprecation mentioned in the warning box on [this page](https://learn.microsoft.com/azure/aks/azure-ad-integration-cli). The fix is too run the following command: `az aks update -g <resource-group> -n <kubernetes-name> --aad-admin-group-object-ids <object-id> --aad-tenant-id <tenant-id>`. Context for the issue can be found [here](https://learn.microsoft.com/azure/aks/access-control-managed-azure-ad).
