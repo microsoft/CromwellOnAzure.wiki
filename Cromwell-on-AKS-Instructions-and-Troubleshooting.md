@@ -106,3 +106,5 @@ The default storage account will be mounted using either the internalContainersM
 
 ### I'm getting "User "&lt;my account&gt;" cannot list resource &lt;some resource&gt; in API group "" at the cluster scope. '&lt;my account&gt;' does not have the required Kubernetes permissions to view this resource. Ensure you have the correct role/role binding for this user or group.
 This is likely related to the deprecation mentioned in the warning box on [this page](https://learn.microsoft.com/azure/aks/azure-ad-integration-cli). The fix is too run the following command: `az aks update -g <resource-group> -n <kubernetes-name> --aad-admin-group-object-ids <object-id> --aad-tenant-id <tenant-id>`. Context for the issue can be found [here](https://learn.microsoft.com/azure/aks/access-control-managed-azure-ad).
+
+If you are using tools like `kubectl`, you will likely also need to include the `--admin` flag at the end of the `az aks get-credentials` command.
