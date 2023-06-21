@@ -3,7 +3,7 @@
    * How can I figure out how much Cromwell on Azure costs me?
      * How much am I [paying for my Cromwell on Azure instance?](#Cost-analysis-for-Cromwell-on-Azure)
      * How are [batch VMs selected to run tasks in a workflow?](#How-Cromwell-on-Azure-selects-batch-VMs-to-run-tasks-in-a-workflow)
-   * How can I [reduce load balancer charges?](#Using-a-batch-pool-subnet-with-service-endpoints-to-avoid-load-balancer-charges)
+   * How can I [reduce load balancer charges?](#using-a-batch-pool-subnet-with-service-endpoints-to-avoid-load-balancer-charges)
    * Do you have guidance on how to [optimize my WDLs](#Optimize-my-WDLs)?
 
 ***
