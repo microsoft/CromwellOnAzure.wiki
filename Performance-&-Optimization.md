@@ -20,7 +20,7 @@ By default, all VM sizes supported by Azure Batch are considered for task execut
 
 You can constrain the Azure VM sizes or families considered for task execution by modifying the file "allowed-vm-sizes" in the "configuration" storage container and restarting the host VM. For the full list of VM sizes and their features, see file "supported-vm-sizes" in the same container. Note that over-constraining the allowed VM sizes may result in task failures when no suitable VM is found, as well as higher execution costs. Any errors in the "allowed-vm-sizes" will be surfaced in the same file upon host VM restart.
 
-### /Using a batch pool subnet with service endpoints to avoid load balancer charges
+### Using a batch pool subnet with service endpoints to avoid load balancer charges
 See [this page](https://github.com/microsoft/CromwellOnAzure/wiki/Using-a-batch-pool-subnet-with-service-endpoints-to-avoid-load-balancer-charges).
 
 ### Optimize my WDLs
