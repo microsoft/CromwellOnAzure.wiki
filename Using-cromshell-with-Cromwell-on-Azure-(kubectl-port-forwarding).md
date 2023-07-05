@@ -17,6 +17,10 @@ AZURE_RESOURCE_GROUP_NAME="cromwell-orange-rg"
 AZURE_AKS_NAME="cromwell-0dd78956caae"
 az aks get-credentials --resource-group $AZURE_RESOURCE_GROUP_NAME --name $AZURE_AKS_NAME --subscription $AZURE_SUBSCRIPTION_ID --file ~/.kube/config
 ```
+Note, if you don't want to hard-code your AZURE_AKS_NAME you can also script this to retrieve the Kubernetes name (assuming you have 1 Kubernetes instance in your specific subscription, resource group). It is less error prone if you just record your AKS_NAME though.
+```bash
+AZURE_AKS_NAME=$(az aks list -g $AZURE_RESOURCE_GROUP_NAME --subscription $AZURE_SUB_ID --query "[].name" --output tsv)
+```
 3. Confirm that your kubectl can talk to the resources you expect:
 ```bash
 > kubectl -n coa get svc
