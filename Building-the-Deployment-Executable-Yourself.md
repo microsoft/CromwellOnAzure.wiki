@@ -23,7 +23,7 @@ sudo apt-get install -y dotnet-sdk-7.0
 *Recommended*:<br/>
 VS 2022
 
-#### Build steps
+### Build steps
 1. Clone the [Cromwell on Azure repository](https://github.com/microsoft/CromwellOnAzure)
 2. Build the solution using `dotnet build` on bash or Powershell. For Windows, you can choose to build and test using VS 2022
 3. Run tests using `dotnet test` on bash or Powershell
