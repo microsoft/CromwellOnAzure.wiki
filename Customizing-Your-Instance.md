@@ -78,7 +78,7 @@ bool UsePostgreSqlSingleServer = false | Y | N | N | Use Postgresql single serve
 string KeyVaultName | Y | Y | N | Name of an existing key vault.
 bool CrossSubscriptionAKSDeployment | Y | N | N | AKS cluster is in a different subscription than the storage account, so a keyvault and storage key will be used for storage auth for AKS.
 string   BatchPrefix | Y | Y | N | An identifier used as part of the prefix for batch pool and job names. Used to enable sharing batch accounts.
-
+string AadGroupIds | Y | N | N | This flag sets an AAD group to be used when authenticating to the AKS cluster. This is not required but considered a best practice if users will be directly connecting to the cluster to troubleshoot. See: https://learn.microsoft.com/en-us/azure/aks/operator-best-practices-identity#use-azure-active-directory-azure-ad 
 The following are more advanced configuration parameters:
 
 Configuration   parameter | Has default | Validated | Used by update | Comment
