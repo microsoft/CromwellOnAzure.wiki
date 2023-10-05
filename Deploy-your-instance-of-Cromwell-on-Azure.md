@@ -54,17 +54,9 @@ Deployment, including a small test workflow can take up to 25 minutes to complet
 Prepare, start or abort a workflow using instructions [here](docs/managing-your-workflow.md).
 
 ### Run the deployer in update mode
+First, download the latest binary deployer from the releases page.  You can then update a Cromwell on Azure instance using the `--update true` flag. As of version 4.0.0 you must also provide the `--aksclustername`.
 
-As noted in the release notes you can update a Cromwell on Azure instance using the `--update true` flag when calling the updater. As of version 4.0.0 you must also provide the `--aksclustername` the following are Powershell compatible (Windows) and bash (Linux) compatible commands to help you run the updater by using the Azure CLI to retrieve the AKS Cluster Name. These assume you have recently used `az login` with the appropriate tenant to login.
-
-**Example powershell (Windows):***
-```powershell
-$AZURE_SUB_ID="00000000-0000-0000-0000-000000000000"
-$AZURE_RESOURCE_GROUP_NAME="my-cromwellonazure-rg"
-$AKS_CLUSTER_NAME=$(az aks list --resource-group $AZURE_RESOURCE_GROUP_NAME --subscription $AZURE_SUB_ID --query '[].name' --output tsv)
-echo "Running updater on`n`t Subscription:`t`t $AZURE_SUB_ID`n`t Resource Group:`t $AZURE_RESOURCE_GROUP_NAME`n`t AKS Cluster Name:`t $AKS_CLUSTER_NAME`n"
-deploy-cromwell-on-azure-win.exe --SubscriptionId "$AZURE_SUB_ID" --HelmBinaryPath C:\ProgramData\chocolatey\bin\helm.exe --ResourceGroupName "$AZURE_RESOURCE_GROUP_NAME" --aksclustername "$AKS_CLUSTER_NAME" --update true
-```
+The following are bash (Linux) and Powershell (Windows) commands to help you run the deployer by using the Azure CLI to retrieve the AKS Cluster Name. These assume you have recently used `az login` with the appropriate tenant to login.
 
 **Example bash (Linux):**
 ```bash
@@ -73,6 +65,15 @@ AZURE_RESOURCE_GROUP_NAME="my-cromwellonazure-rg"
 AKS_CLUSTER_NAME=$(az aks list --resource-group $AZURE_RESOURCE_GROUP_NAME --subscription $AZURE_SUB_ID --query '[].name' --output tsv)
 echo -e "Running updater on\n\t Subscription:\t\t $AZURE_SUB_ID\n\t Resource Group:\t $AZURE_RESOURCE_GROUP_NAME\n\t AKS Cluster Name:\t $AKS_CLUSTER_NAME\n"
 deploy-cromwell-on-azure-linux --SubscriptionId "$AZURE_SUB_ID" --HelmBinaryPath /usr/local/bin/helm --ResourceGroupName "$AZURE_RESOURCE_GROUP_NAME" --aksclustername "$AKS_CLUSTER_NAME" --update true
+```
+
+**Example PowerShell (Windows):***
+```powershell
+$AZURE_SUB_ID="00000000-0000-0000-0000-000000000000"
+$AZURE_RESOURCE_GROUP_NAME="my-cromwellonazure-rg"
+$AKS_CLUSTER_NAME=$(az aks list --resource-group $AZURE_RESOURCE_GROUP_NAME --subscription $AZURE_SUB_ID --query '[].name' --output tsv)
+echo "Running updater on`n`t Subscription:`t`t $AZURE_SUB_ID`n`t Resource Group:`t $AZURE_RESOURCE_GROUP_NAME`n`t AKS Cluster Name:`t $AKS_CLUSTER_NAME`n"
+deploy-cromwell-on-azure-win.exe --SubscriptionId "$AZURE_SUB_ID" --HelmBinaryPath C:\ProgramData\chocolatey\bin\helm.exe --ResourceGroupName "$AZURE_RESOURCE_GROUP_NAME" --aksclustername "$AKS_CLUSTER_NAME" --update true
 ```
 
 ### Cromwell on Azure deployed resources
