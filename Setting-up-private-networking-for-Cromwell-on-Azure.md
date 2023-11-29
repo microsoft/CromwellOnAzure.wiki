@@ -114,11 +114,6 @@ docker push $mycontainerregistry.azurecr.io/docker:v1
 
 az acr import \
       --name $mycontainerregistry \
-      --source mcr.microsoft.com/blobxfer \
-      --image blobxfer:v1
-
-az acr import \
-      --name $mycontainerregistry \
       --source mcr.microsoft.com/mirror/docker/library/ubuntu:22.04 \
       --image ubuntu:22.04
     
@@ -184,7 +179,6 @@ export AzureServicesAuthConnectionString="RunAs=Developer;DeveloperTool=AzureCli
         --BatchNodesSubnetId $batchsubnetid \
         --DisableBatchNodesPublicIpAddress true \
         --DockerInDockerImageName "$mycontainerregistry.azurecr.io/docker:v1" \
-        --BlobxferImageName "$mycontainerregistry.azurecr.io/blobxfer:v1" \
         --ResourceGroupName $resource_group_name \
         --VnetName $vnet_name \
         --VnetResourceGroupName $resource_group_name \
