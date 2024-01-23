@@ -54,11 +54,33 @@ Deployment, including a small test workflow can take up to 25 minutes to complet
 Prepare, start or abort a workflow using instructions [here](docs/managing-your-workflow.md).
 
 ### Run the deployer in update mode
-First, download the latest binary deployer from the releases page.  You can then update a Cromwell on Azure instance using the `--update true` flag. As of version 4.0.0 you must also provide the `--aksclustername`.
+First, download the latest binary deployer from the releases page.  You can then update a Cromwell on Azure instance using the `--update true` flag. As of version 5.1.0 you no longer need the aksclustername (see below if you are still on 4.x.x)
 
 The following are bash (Linux) and Powershell (Windows) commands to help you run the deployer by using the Azure CLI to retrieve the AKS Cluster Name. These assume you have recently used `az login` with the appropriate tenant to login.
 
 **Example bash (Linux):**
+```bash
+AZURE_SUB_ID="00000000-0000-0000-0000-000000000000"
+AZURE_RESOURCE_GROUP_NAME="my-cromwellonazure-rg"
+echo -e "Running updater on\n\t Subscription:\t\t $AZURE_SUB_ID\n\t Resource Group:\t $AZURE_RESOURCE_GROUP_NAME\n"
+deploy-cromwell-on-azure-linux --SubscriptionId "$AZURE_SUB_ID" --HelmBinaryPath /usr/local/bin/helm --ResourceGroupName "$AZURE_RESOURCE_GROUP_NAME" --update true
+```
+
+**Example PowerShell (Windows):***
+```powershell
+$AZURE_SUB_ID="00000000-0000-0000-0000-000000000000"
+$AZURE_RESOURCE_GROUP_NAME="my-cromwellonazure-rg"
+echo "Running updater on`n`t Subscription:`t`t $AZURE_SUB_ID`n`t Resource Group:`t $AZURE_RESOURCE_GROUP_NAME`n"
+deploy-cromwell-on-azure-win.exe --SubscriptionId "$AZURE_SUB_ID" --HelmBinaryPath "$env:UserProfile\scoop\shims\helm.exe" --ResourceGroupName "$AZURE_RESOURCE_GROUP_NAME" --update true
+```
+
+
+### Run the deployer in update mode [prior to 5.x.x]
+First, download the latest binary deployer from the releases page.  You can then update a Cromwell on Azure instance using the `--update true` flag. As of version 4.0.0 you must also provide the `--aksclustername`.
+
+The following are bash (Linux) and Powershell (Windows) commands to help you run the deployer by using the Azure CLI to retrieve the AKS Cluster Name. These assume you have recently used `az login` with the appropriate tenant to login.
+
+**Example bash (Linux) for 4.x.x versions:**
 ```bash
 AZURE_SUB_ID="00000000-0000-0000-0000-000000000000"
 AZURE_RESOURCE_GROUP_NAME="my-cromwellonazure-rg"
@@ -67,7 +89,7 @@ echo -e "Running updater on\n\t Subscription:\t\t $AZURE_SUB_ID\n\t Resource Gro
 deploy-cromwell-on-azure-linux --SubscriptionId "$AZURE_SUB_ID" --HelmBinaryPath /usr/local/bin/helm --ResourceGroupName "$AZURE_RESOURCE_GROUP_NAME" --aksclustername "$AKS_CLUSTER_NAME" --update true
 ```
 
-**Example PowerShell (Windows):***
+**Example PowerShell (Windows) for 4.x.x versions:***
 ```powershell
 $AZURE_SUB_ID="00000000-0000-0000-0000-000000000000"
 $AZURE_RESOURCE_GROUP_NAME="my-cromwellonazure-rg"
