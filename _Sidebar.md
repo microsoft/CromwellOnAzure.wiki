@@ -4,7 +4,7 @@ To search, expand the Pages section above.
 <details>
 <summary>Release Notes and Announcements</summary> 
 
- * [**4.3.0 LATEST**][4.3.0]
+ * [**5.2.0 LATEST**][5.2.0]
    * [**Migrating from 4.0.0**][4.0 migration guide]
 </details>
 
