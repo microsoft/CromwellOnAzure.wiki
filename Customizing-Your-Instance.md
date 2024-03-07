@@ -80,7 +80,7 @@ bool CrossSubscriptionAKSDeployment | Y | N | N | AKS cluster is in a different 
 string   BatchPrefix | Y | Y | N | An identifier used as part of the prefix for batch pool and job names. Used to enable sharing batch accounts.
 string AadGroupIds | Y | N | N | This flag sets an AAD group to be used when authenticating to the AKS cluster. This is not required but considered a best practice if users will be directly connecting to the cluster to troubleshoot. See: https://learn.microsoft.com/en-us/azure/aks/operator-best-practices-identity#use-azure-active-directory-azure-ad 
 string AzureCloudName | Y | Y | N | Sets the Azure cloud to configure CoA with.  Options are "AzureCloud" (default), "AzureUSGovernment", "AzureChinaCloud" 
-string IdentityResourceId | Y | N | N | Allows you to use a pre-existing user-assigned managed identity, by specifying it's resource ID, like "/subscriptions/12345678-abcd-1234-efgh-ijklmnopqrst/resourcegroups/example-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/example-identity"
+string IdentityResourceId | Y | N | N | Allows you to use a pre-existing user-assigned managed identity, by specifying its resource ID, like "/subscriptions/12345678-abcd-1234-efgh-ijklmnopqrst/resourcegroups/example-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/example-identity"
 
 The following are more advanced configuration parameters:
 
