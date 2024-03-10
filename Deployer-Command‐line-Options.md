@@ -1,14 +1,23 @@
+The Cromwell on Azure deployer allows you to customize your configuration.  Below is a list of all command-line options.  If you don't see one you need, please create a new GitHub issue in this repository.
+
 Location in source:
 https://github.com/microsoft/CromwellOnAzure/blob/5985f86652423fea1398b3614af2eb5319966c80/src/deploy-cromwell-on-azure/Configuration.cs#L32
 
-**Bold** options are <font color="orange">**required**</font>.
+Required:
 
 | Name                          | Default value                                    |
 |-------------------------------|--------------------------------------------------|
-| **MainIdentifierPrefix**        | coa                                            |
-| **SubscriptionId**               |                                               |
-| **RegionName**                  |                                                |
-| **HelmBinaryPath**                | If Windows: C:\ProgramData\chocolatey\bin\helm.exe <br> If Unix-like: /usr/local/bin/helm |
+| MainIdentifierPrefix        | coa                                            |
+| SubscriptionId               |                                               |
+| RegionName                  |                                                |
+| HelmBinaryPath                | If Windows: C:\ProgramData\chocolatey\bin\helm.exe <br> If Unix-like: /usr/local/bin/helm |
+
+Optional:
+| Name                          | Default value                                    |
+|-------------------------------|--------------------------------------------------|
+| MainIdentifierPrefix        | coa                                            |
+| SubscriptionId     vvv        |                                               |
+| RegionNamevvvvv               |                                                |
 | AzureCloudName                | AzureCloud                                       |
 | ResourceGroupName             |                                                  |
 | IdentityResourceId            |                                                  |
