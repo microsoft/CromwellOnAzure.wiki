@@ -1,12 +1,14 @@
 Location in source:
 https://github.com/microsoft/CromwellOnAzure/blob/5985f86652423fea1398b3614af2eb5319966c80/src/deploy-cromwell-on-azure/Configuration.cs#L32
 
-| Name                          | Default Value                                    |
+**Bold** options are **required**.
+
+| Name                          | Default value                                   |
 |-------------------------------|--------------------------------------------------|
-| MainIdentifierPrefix          | "coa"                                            |
-| SubscriptionId                |                                                  |
-| RegionName                   |                                                  |
-| HelmBinaryPath                | If Windows: "C:\ProgramData\chocolatey\bin\helm.exe" <br> If Unix-like: "/usr/local/bin/helm" |
+| **MainIdentifierPrefix  **        | coa                                              |
+| **SubscriptionId **               |                                                  |
+| **RegionName  **                  |                                                  |
+| **HelmBinaryPath**                | If Windows: C:\ProgramData\chocolatey\bin\helm.exe <br> If Unix-like: /usr/local/bin/helm |
 | AzureCloudName                | AzureCloud                                       |
 | ResourceGroupName             |                                                  |
 | IdentityResourceId            |                                                  |
@@ -15,13 +17,13 @@ https://github.com/microsoft/CromwellOnAzure/blob/5985f86652423fea1398b3614af2eb
 | LogAnalyticsArmId             |                                                  |
 | ApplicationInsightsAccountName|                                                  |
 | KeyVaultName                  |                                                  |
-| VnetAddressSpace              | "10.1.0.0/16"                                    |
-| VmSubnetAddressSpace          | "10.1.0.0/24"                                    |
-| PostgreSqlSubnetAddressSpace  | "10.1.1.0/24"                                    |
-| KubernetesServiceCidr         | "10.1.4.0/22"                                    |
-| KubernetesDnsServiceIP        | "10.1.4.10"                                      |
-| KubernetesDockerBridgeCidr    | "172.17.0.1/16"                                  |
-| BatchNodesSubnetAddressSpace  | "10.1.128.0/17"                                  |
+| VnetAddressSpace              | 10.1.0.0/16                                      |
+| VmSubnetAddressSpace          | 10.1.0.0/24                                      |
+| PostgreSqlSubnetAddressSpace  | 10.1.1.0/24                                      |
+| KubernetesServiceCidr         | 10.1.4.0/22                                      |
+| KubernetesDnsServiceIP        | 10.1.4.10                                        |
+| KubernetesDockerBridgeCidr    | 172.17.0.1/16                                    |
+| BatchNodesSubnetAddressSpace  | 10.1.128.0/17                                    |
 | VnetResourceGroupName         |                                                  |
 | VnetName                      |                                                  |
 | SubnetName                    |                                                  |
@@ -33,7 +35,7 @@ https://github.com/microsoft/CromwellOnAzure/blob/5985f86652423fea1398b3614af2eb
 | PrivateNetworking             |                                                  |
 | BatchPrefix                   |                                                  |
 | AksClusterName                |                                                  |
-| AksCoANamespace               | "coa"                                            |
+| AksCoANamespace               | coa                                              |
 | ManualHelmDeployment          |                                                  |
 | AksPoolSize                   | 2                                                |
 | CrossSubscriptionAKSDeployment|                                                  |
@@ -49,6 +51,6 @@ https://github.com/microsoft/CromwellOnAzure/blob/5985f86652423fea1398b3614af2eb
 | PostgreSqlServerName          |                                                  |
 | PostgreSqlServerNameSuffix    |                                                  |
 | PostgreSqlServerPort          | 5432                                             |
-| PostgreSqlServerSslMode       | "VerifyFull"                                     |
+| PostgreSqlServerSslMode       | VerifyFull                                       |
 | ContainersToMountPath         |                                                  |
 | AadGroupIds                   |                                                  |
