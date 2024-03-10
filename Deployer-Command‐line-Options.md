@@ -17,7 +17,7 @@ If no default is specified, it will be generated.
 
 | Name                           | Default Value         | Example Value                              |
 |--------------------------------|-----------------------|--------------------------------------------|
-| AzureCloudName                 | AzureCloud            | `AzureCloud`, `AzureUSGovernment`, `AzureChinaCloud`|
+| AzureCloudName                 | AzureCloud           | `AzureCloud`, `AzureUSGovernment`, `AzureChinaCloud`|
 | ResourceGroupName              |                       | `myResourceGroup`                          |
 | IdentityResourceId             |                       | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}` |
 | BatchAccountName               |                       | `myBatchAccount`                           |
@@ -39,25 +39,25 @@ If no default is specified, it will be generated.
 | PostgreSqlSubnetName           |                       | `myPostgreSqlSubnet`                       |
 | BatchSubnetName                |                       | `myBatchSubnet`                            |
 | BatchNodesSubnetId             |                       | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{vnetName}/subnets/{subnetName}` |
-| DisableBatchNodesPublicIpAddress |`false`              | `true` or `false`                          |
-| PrivateNetworking              |`false`                | `true` or `false`                          |
+| DisableBatchNodesPublicIpAddress |false            | `true` or `false`                          |
+| PrivateNetworking              |false               | `true` or `false`                          |
 | BatchPrefix                    |                       | `mydept`                         |
 | AksClusterName                 |                       | `myAksCluster`                             |
 | AksCoANamespace                | coa                   | `coa`                                      |
 | ManualHelmDeployment           |                       | `true` or `false`                          |
 | AksPoolSize                    | 2                     | `2`                                        |
-| CrossSubscriptionAKSDeployment |`false`                       | `true` or `false`                          |
-| Silent                         |`false`                       | `true` or `false`                          |
-| DeleteResourceGroupOnFailure   |`false`                       | `true` or `false`                          |
-| DebugLogging                   | `false`                 | `true`                                     |
-| Update                         | `false`                 | `true`                                     |
+| CrossSubscriptionAKSDeployment |false                       | `true` or `false`                          |
+| Silent                         |false                       | `true` or `false`                          |
+| DeleteResourceGroupOnFailure   |false                       | `true` or `false`                          |
+| DebugLogging                   |false                 | `true`                                     |
+| Update                         | false                 | `true`                                     |
 | CromwellVersion                |[See code](https://github.com/microsoft/CromwellOnAzure/blob/5985f86652423fea1398b3614af2eb5319966c80/src/deploy-cromwell-on-azure/scripts/env-03-external-images.txt#L1)                       | `86`                                       |
 | TesImageName                   |Current release version                       | `mcr.microsoft.com/cromwellonazure/tes:5.3.0`            | TriggerServiceImageName          |Current release version                       | `mcr.microsoft.com/cromwellonazure/triggerservice:5.3.0`           
-| SkipTestWorkflow               | `false`                 | `true`                                     |
+| SkipTestWorkflow               | false                | `true`                                     |
 | Tags                           |                       | `{"key":"value"}`                          |
 | PostgreSqlServerName           |                       | `mypsql`                       |
-| PostgreSqlServerNameSuffix     |                       | `.postgres.database.azure.com`                                  |
-| PostgreSqlServerPort           | `5432`                  | `5432`                                     |
-| PostgreSqlServerSslMode        | `VerifyFull`            | `VerifyFull`                               |
+| PostgreSqlServerNameSuffix     | .postgres.database.azure.com  | `.postgres.database.azure.com`                                  |
+| PostgreSqlServerPort           | 5432                  | `5432`                                     |
+| PostgreSqlServerSslMode        | VerifyFull            | `VerifyFull`                               |
 | ContainersToMountPath          |                       | `/path/to/container`                       |
-| AadGroupIds                    |                       | `group1,group2`                     |
+| AadGroupIds                    |                       | `12345678-1234-1234-1234-1234567890ab,2345678-1234-1234-1234-1234567890ab` (Admin group object IDs)                     |
