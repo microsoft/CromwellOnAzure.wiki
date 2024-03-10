@@ -3,11 +3,11 @@ https://github.com/microsoft/CromwellOnAzure/blob/5985f86652423fea1398b3614af2eb
 
 **Bold** options are <font color="orange">**required**</font>.
 
-| Name                          | Default value                                   |
+| Name                          | Default value                                    |
 |-------------------------------|--------------------------------------------------|
-| **MainIdentifierPrefix  **        | coa                                              |
-| **SubscriptionId **               |                                                  |
-| **RegionName  **                  |                                                  |
+| **MainIdentifierPrefix**        | coa                                            |
+| **SubscriptionId**               |                                               |
+| **RegionName**                  |                                                |
 | **HelmBinaryPath**                | If Windows: C:\ProgramData\chocolatey\bin\helm.exe <br> If Unix-like: /usr/local/bin/helm |
 | AzureCloudName                | AzureCloud                                       |
 | ResourceGroupName             |                                                  |
