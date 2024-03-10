@@ -50,7 +50,7 @@ If there is no default value, it will be automatically generated or selected.
 | DeleteResourceGroupOnFailure   | false               | `true` or `false`                                                             |
 | DebugLogging                   | false               | `true`                                                                        |
 | Update                         | false               | `true`                                                                        |
-| CromwellVersion                | [See code](https://github.com/microsoft/CromwellOnAzure/blob/5985f86652423fea1398b3614af2eb5319966c80/src/deploy-cromwell-on-azure/scripts/env-03-external-images.txt#L1) | 86` |
+| CromwellVersion                | [See code](https://github.com/microsoft/CromwellOnAzure/blob/5985f86652423fea1398b3614af2eb5319966c80/src/deploy-cromwell-on-azure/scripts/env-03-external-images.txt#L1) | `86` |
 | TesImageName                   | Current release version | `mcr.microsoft.com/cromwellonazure/tes:5.3.0`                               |
 | TriggerServiceImageName        | Current release version | `mcr.microsoft.com/cromwellonazure/triggerservice:5.3.0`                    |
 | SkipTestWorkflow               | false               | `true`                                                                        |
