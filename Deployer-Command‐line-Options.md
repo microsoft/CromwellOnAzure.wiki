@@ -1,6 +1,6 @@
-# Cromwell on Azure Configuration Guide
+# Deployer Command‐line Options
 
-This document provides a comprehensive guide to configuring the Cromwell on Azure deployer, enabling you to customize your Cromwell on Azure deployment to fit your specific needs. The deployer comes with a variety of command-line options, detailed below. Should you find that an option you require is not listed, we encourage you to open a new issue in the [Cromwell on Azure GitHub repository](https://github.com/microsoft/CromwellOnAzure).
+Should you find that an option you require is not listed, we encourage you to open a new issue in the [Cromwell on Azure GitHub repository](https://github.com/microsoft/CromwellOnAzure).
 
 ## Command-Line Options
 
