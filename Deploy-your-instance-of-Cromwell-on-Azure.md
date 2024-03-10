@@ -1,4 +1,6 @@
 # Deploy your instance of Cromwell on Azure
+
+[Please see the deployer command-line options guide.](https://github.com/microsoft/CromwellOnAzure/wiki/Deployer-Command%E2%80%90line-Options)
 ### Prerequisites
 
 1. You will need an [Azure Subscription](https://portal.azure.com/) to deploy Cromwell on Azure.
