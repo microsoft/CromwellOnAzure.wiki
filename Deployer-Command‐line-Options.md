@@ -56,7 +56,7 @@ If there is no default value, it will be automatically generated or selected.
 | SkipTestWorkflow               | false               | `true`                                                                        |
 | Tags                           |                     | `key=value,key2=value2`                                                       |
 | PostgreSqlServerName           |                     | `mypsql`                                                                      |
-| PostgreSqlServerNameSuffix     | .postgres.database.azure.com | .postgres.database.azure.com                                             |
+| PostgreSqlServerNameSuffix     | .postgres.database.azure.com | `.postgres.database.azure.com`                                             |
 | PostgreSqlServerPort           | 5432                | `5432`                                                                        |
 | PostgreSqlServerSslMode        | VerifyFull          | `VerifyFull`                                                                  |
 | ContainersToMountPath          |                     | `/path/to/container`                                                          |
