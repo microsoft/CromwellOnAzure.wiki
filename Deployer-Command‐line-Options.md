@@ -1,6 +1,4 @@
-## Deployer command-Line Options
-
-The Cromwell on Azure deployer supports several command-line options, categorized into required and optional parameters. For a deeper dive into the source code, you can refer to the configuration section [here](https://github.com/microsoft/CromwellOnAzure/blob/5985f86652423fea1398b3614af2eb5319966c80/src/deploy-cromwell-on-azure/Configuration.cs#L32).
+The Cromwell on Azure deployer supports several command-line options, categorized into required and optional parameters below. For a deeper dive into the source code, you can refer to the configuration section [here](https://github.com/microsoft/CromwellOnAzure/blob/5985f86652423fea1398b3614af2eb5319966c80/src/deploy-cromwell-on-azure/Configuration.cs#L32).
 
 ### Required Parameters
 
