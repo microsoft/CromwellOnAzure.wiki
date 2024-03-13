@@ -4,9 +4,15 @@ This process assumes you already have an AKS cluster up and running, and you hav
 
 ### 1. Configure Kubernetes CLI (`kubectl`) to Use Your AKS Cluster
 1. Install [Helm](https://helm.sh/docs/intro/install/) 
-2. Set the az cloud (if applicable): `az cloud set -n azureusgovernment` and login `az login`
-3. Get the AKS credentials `az aks get-credentials --resource-group myrg --name myaks`
-
+2. Set cloud (if applicable) and login:
+```bash
+az cloud set -n azureusgovernment
+az login
+```
+3. Get the AKS credentials:
+```bash
+az aks get-credentials --resource-group myrg --name myaks
+```
 ### 2. Verify Connection to Your Cluster
 To make sure `kubectl` is configured correctly and can communicate with your AKS cluster, run:
 
