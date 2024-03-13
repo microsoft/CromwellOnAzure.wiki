@@ -29,7 +29,7 @@ helm upgrade --install <ReleaseName> ./<ChartDirectory> -f ./values.yaml --names
 ```
 Replace:
 
-- `<ReleaseName>` with a name for your Helm release (like `cromwellonazure`
+- `<ReleaseName>` with a name for your Helm release (like `cromwellonazure`)
 - `<ChartDirectory>` with the path to your Helm chart directory.
 - `<YourNamespace>` with the Kubernetes namespace where you want to deploy your application. If this namespace does not exist, `--create-namespace` will create it for you.
 
