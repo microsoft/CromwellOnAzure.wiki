@@ -1,4 +1,6 @@
-To manually deploy CoA to a pre-existing Azure Kubernetes Service (AKS), it's easiest to first deploy CoA using all defaults.  The CoA deployer will write your `aksValues.yaml` to the `configuration` container in the storage account, and it will write the Helm chart to your local deployer working directory. This process assumes you already have an AKS cluster up and running, and you have Helm installed on your local machine or wherever you're executing these commands.
+To manually deploy CoA to a pre-existing Azure Kubernetes Service (AKS), it's easiest to first deploy CoA using all defaults.  The CoA deployer will write your `aksValues.yaml` to the `configuration` container in the storage account, and it will write the Helm chart to your local deployer working directory.  You can then edit these files as necessary, and delete the resource group.
+
+This process assumes you already have an AKS cluster up and running, and you have Helm installed on your local machine or wherever you're executing these commands.
 
 ### 1. Configure Kubernetes CLI (`kubectl`) to Use Your AKS Cluster
 1. Install [Helm](https://helm.sh/docs/intro/install/) 
