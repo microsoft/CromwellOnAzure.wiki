@@ -105,19 +105,19 @@ sudo usermod -aG docker azureuser
 az acr create --resource-group $resource_group_name --name $mycontainerregistry --sku Premium
 az acr login --name $mycontainerregistry
 
-# The following block is commented out because it's no longer needed starting with v5.1.0. Uncomment if deploying pre-v5.1.0
-#// To account for dockerinDocker [issue 401]
-#(https://github.com/microsoft/CromwellOnAzure/issues/401)
-#
-#wget https://raw.githubusercontent.com/microsoft/CromwellOnAzure/develop/src/deploy-cromwell-on-azure/samples/docker-dockerfile -O Dockerfile
-#docker build -t $mycontainerregistry.azurecr.io/docker:v1 .
-#docker push $mycontainerregistry.azurecr.io/docker:v1
-#
-#az acr import \
-#      --name $mycontainerregistry \
-#      --source mcr.microsoft.com/mirror/docker/library/ubuntu:22.04 \
-#      --image ubuntu:22.04
-    
+// The following block is commented out because it's no longer needed starting with v5.1.0. Uncomment if deploying pre-v5.1.0
+//// To account for dockerinDocker [issue 401]
+//(https://github.com/microsoft/CromwellOnAzure/issues/401)
+//
+//wget https://raw.githubusercontent.com/microsoft/CromwellOnAzure/develop/src/deploy-cromwell-on-azure/samples/docker-dockerfile -O Dockerfile
+//docker build -t $mycontainerregistry.azurecr.io/docker:v1 .
+//docker push $mycontainerregistry.azurecr.io/docker:v1
+//
+//az acr import \
+//      --name $mycontainerregistry \
+//      --source mcr.microsoft.com/mirror/docker/library/ubuntu:22.04 \
+//      --image ubuntu:22.04
+
 az acr update --name $mycontainerregistry --public-network-enabled false --admin-enabled true
     
   
@@ -172,8 +172,8 @@ wget https://github.com/microsoft/CromwellOnAzure/releases/download/$version/dep
 tar -xf deploy-cromwell-on-azure-linux.tar.gz 
 chmod 744 deploy-cromwell-on-azure-linux
 
-# Add this back into the middle of the argument list for the deployer if deploying pre-v5.1.0
-#         --DockerInDockerImageName "$mycontainerregistry.azurecr.io/docker:v1" \
+// Add this back into the middle of the argument list for the deployer if deploying pre-v5.1.0
+//         --DockerInDockerImageName "$mycontainerregistry.azurecr.io/docker:v1" \
    
 export AzureServicesAuthConnectionString="RunAs=Developer;DeveloperTool=AzureCli"
 ./deploy-cromwell-on-azure-linux --SubscriptionId $subscription --RegionName $location \
