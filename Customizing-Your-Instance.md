@@ -8,6 +8,7 @@
    * How can I [use private Docker containers for my workflows?](#use-private-docker-containers-hosted-on-azure)
    * A lot of tasks for my workflows run longer than 24 hours and have been randomly stopped. How can I [run all my tasks on dedicated batch VMs?](#configure-my-cromwell-on-azure-instance-to-always-use-dedicated-batch-vms-to-avoid-getting-preempted)
    * Can I get [direct access to Cromwell's REST API?](#access-the-cromwell-rest-api-directly-from-linux-host-vm)
+   * How do I get [`Content-MD5` set on all Task Outputs](#azure-storage-setting-content-md5-on-task-outputs)?
 
 ***
 
@@ -238,4 +239,14 @@ Cromwell is run in server mode on the Linux host VM. After [logging in to the ho
 
 You can perform other Cromwell API calls following a similar pattern. To see all available API endpoints, see Cromwell's REST API [here](https://cromwell.readthedocs.io/en/stable/api/RESTAPI/)
 
+### Azure Storage: Setting `Content-MD5` on Task Outputs
+_Added in v5.3.3._
+_This applies to both `ga4gh-tes` and `CromwellOnAzure` deployments_
+
+By default, the `Content-MD5` property is not set on blobs uploaded from tasks, due to the costs in time, costs, and traffic/server loading. However, if your file workflow requires that property to be set, follow these instructions.
+
+1. Either in the HELM `values.yaml` when initially deploying _(advanced)_ or the `aksValues.yaml` blob in the `configuration` container in the deployment's storage account, locate the `config.batchNodes.contentMD5` value and change its value from "false" to "true" (case does not matter in the value). Save the file/blob.
+2. If you updated the `aksValues.yaml` blob (make sure the change was saved in the storage account), rerun the same version's deployer with the `--Update true` argument (along with the required `--SubscriptionId`, `--ResourceGroupName`, and any others possibly required by your deployment).
+
+Now, all future tasks started after this update will set that property on all uploaded blobs in Azure Storage. To reverse this, repeat the instructions above for the `aksValues.yaml` blob, restoring its value to "false".
 
