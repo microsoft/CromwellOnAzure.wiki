@@ -4,7 +4,7 @@ To search, expand the Pages section above.
 <details>
 <summary>Release Notes and Announcements</summary> 
 
- * [**5.3.0 LATEST**][5.3.0]
+ * [**5.4.0 LATEST**][5.4.0]
    * [**Migrating from 4.0.0**][4.0 migration guide]
 </details>
 
@@ -50,7 +50,7 @@ To search, expand the Pages section above.
 [home]: https://github.com/microsoft/CromwellOnAzure/wiki
 
 [//]: <> (Releases)
-[5.3.0]: https://github.com/microsoft/CromwellOnAzure/wiki/5.3.0-Release-Notes
+[5.4.0]: https://github.com/microsoft/CromwellOnAzure/wiki/5.4.0-Release-Notes
 [4.0 migration guide]: https://github.com/microsoft/CromwellOnAzure/wiki/4.0-Migration-Guide
 
 [//]: <> (Getting Started)
