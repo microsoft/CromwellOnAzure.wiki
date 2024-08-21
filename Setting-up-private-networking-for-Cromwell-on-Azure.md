@@ -35,13 +35,13 @@ az network vnet subnet update \
         --name pesubnet \
         --resource-group $resource_group_name \
         --vnet-name $vnet_name \
-        --disable-private-endpoint-network-policies true
+        --private-endpoint-network-policies Disabled
 
 az network vnet subnet update \
         --name batchnodessubnet \
         --resource-group $resource_group_name \
         --vnet-name $vnet_name \
-        --disable-private-link-service-network-policies true
+        --private-link-service-network-policies Disabled
 ```
 
 ### 2. Provision a VM to run the CoA deployer. Since the CoA deployment will not have direct internet access, we need to create a temporary jumpbox on the virtal network with a public IP address so the deployer can have ssh access to the CoA deployment.
