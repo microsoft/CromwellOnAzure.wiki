@@ -80,13 +80,13 @@ az storage account network-rule add --resource-group $resource_group_name --acco
 az storage account network-rule add --resource-group $resource_group_name --account-name $storage_account_name --subnet sqlsubnet --vnet-name $vnet_name
 az storage account network-rule add --resource-group $resource_group_name --account-name $storage_account_name --subnet batchnodessubnet --vnet-name $vnet_name
     
-    stroageAccountId="/subscriptions/$subscription/resourceGroups/$resource_group_name/providers/Microsoft.Storage/storageAccounts/$storage_account_name"
+    storageAccountId="/subscriptions/$subscription/resourceGroups/$resource_group_name/providers/Microsoft.Storage/storageAccounts/$storage_account_name"
     MSYS_NO_PATHCONV=1 az network private-endpoint create \
             --name $private_endpoint_name_storage \
             --resource-group $resource_group_name \
             --vnet-name $vnet_name  \
             --subnet pesubnet \
-            --private-connection-resource-id $stroageAccountId \
+            --private-connection-resource-id $storageAccountId \
             --group-id "Blob" \
             --connection-name "myConnection"
 ```
