@@ -1,38 +1,57 @@
-## Building the deployment executable yourself
+# Building the Deployment Executable
 
-### Building on Linux
-*Preqrequisites*:<br/>
-.NET 8 SDK for [Linux](https://docs.microsoft.com/en-us/dotnet/core/install/linux). Get instructions for your Linux distro and version to install the SDK. 
+## Building on Linux
 
-For example, instructions for *Ubuntu 18.04* are available [here](https://docs.microsoft.com/en-us/dotnet/core/install/linux-ubuntu#1804-) and below for convenience:
+### Prerequisites
+- Install the [.NET 8 SDK for Linux](https://docs.microsoft.com/en-us/dotnet/core/install/linux). Follow the instructions specific to your Linux distribution and version.
 
-```
-wget https://packages.microsoft.com/config/ubuntu/18.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
-sudo dpkg -i packages-microsoft-prod.deb
-rm packages-microsoft-prod.deb
-sudo apt-get update && \
-sudo apt-get install -y apt-transport-https && \
-sudo apt-get update && \
-sudo apt-get install -y dotnet-sdk-8.0
-```
+---
 
-### Building on Windows
-*Preqrequisites*:<br/>
-.NET 8 SDK for [Windows](https://dotnet.microsoft.com/download). Get the executable and follow the wizard to install the SDK.
+## Building on Windows
 
-*Recommended*:<br/>
-VS 2022
+### Prerequisites
+- Download and install the [.NET 8 SDK for Windows](https://dotnet.microsoft.com/download). Follow the installation wizard.
 
-### Build steps
-1. Clone the [Cromwell on Azure repository](https://github.com/microsoft/CromwellOnAzure)
-2. Build the solution using `dotnet build` on bash or Powershell. For Windows, you can choose to build and test using VS 2022
-3. Run tests using `dotnet test` on bash or Powershell
-4. [Publish](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-publish#synopsis) the `deploy-cromwell-on-azure` project [as a self-contained deployment with your target runtime identifier (RID)](https://docs.microsoft.com/en-us/dotnet/core/deploying/#self-contained-deployments-scd) to produce the executable
+### Recommended
+- Install Visual Studio 2022 (VS 2022) for an enhanced development experience.
 
-Note: you might need to delete the `nuget.config` file at the root of the directory first if you receive failures, then
-Example:<br/> 
-Linux: `dotnet publish -r linux-x64`<br/>
-Windows: `dotnet publish -r win-x64`<br/>
-macOS: `dotnet publish -r osx-x64`
+---
 
-Learn more about `dotnet` commands [here](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet#dotnet-commands)
+## Building on macOS
+
+### Prerequisites
+- Install the [.NET 8 SDK for macOS](https://docs.microsoft.com/en-us/dotnet/core/install/macos). Follow the instructions for your macOS version.
+
+---
+
+## Build Steps
+
+1. **Clone the Repository**  
+   Clone the [Cromwell on Azure repository](https://github.com/microsoft/CromwellOnAzure).
+
+2. **Build the Solution**  
+   Run the `dotnet build` command in your terminal (Bash, PowerShell, or Zsh).  
+   - On Windows, you can also build the solution using Visual Studio 2022.
+   - On macOS, you can optionally use Visual Studio for Mac.
+
+3. **Run Tests**  
+   Run the `dotnet test` command in your terminal to ensure everything is working correctly.
+
+4. **Publish the Executable**  
+   Publish the `deploy-cromwell-on-azure` project as a [self-contained deployment](https://docs.microsoft.com/en-us/dotnet/core/deploying/#self-contained-deployments-scd) using the appropriate runtime identifier (RID) for your platform.
+
+   Example commands:
+   - Linux: `dotnet publish -r linux-x64`
+   - Windows: `dotnet publish -r win-x64`
+   - macOS: `dotnet publish -r osx-x64`
+
+   **Note:**  
+   If you encounter failures, try deleting the `nuget.config` file at the root of the directory before publishing.
+
+---
+
+## Additional Resources
+
+- [Publish command details](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-publish#synopsis)
+- [Self-contained deployments (SCD)](https://docs.microsoft.com/en-us/dotnet/core/deploying/#self-contained-deployments-scd)
+- [Learn more about `dotnet` commands](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet#dotnet-commands)
