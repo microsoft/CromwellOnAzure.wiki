@@ -29,7 +29,8 @@ VS 2022
 3. Run tests using `dotnet test` on bash or Powershell
 4. [Publish](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-publish#synopsis) the `deploy-cromwell-on-azure` project [as a self-contained deployment with your target runtime identifier (RID)](https://docs.microsoft.com/en-us/dotnet/core/deploying/#self-contained-deployments-scd) to produce the executable
 
-Example<br/> 
+Note: you might need to delete the `nuget.config` file at the root of the directory first if you receive failures, then
+Example:<br/> 
 Linux: `dotnet publish -r linux-x64`<br/>
 Windows: `dotnet publish -r win-x64`<br/>
 macOS: `dotnet publish -r osx-x64`
