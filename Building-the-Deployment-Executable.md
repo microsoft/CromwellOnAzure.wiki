@@ -32,7 +32,6 @@ The deployer can easily be built from any platform (and target any other platfor
 2. **Build the Solution**  
    Run the `dotnet build` command in your terminal (Bash, PowerShell, or Zsh).  
    - On Windows, you can also build the solution using Visual Studio 2022.
-   - On macOS, you can optionally use Visual Studio for Mac.
 
 3. **Run Tests**  
    Run the `dotnet test` command in your terminal to ensure everything is working correctly.
