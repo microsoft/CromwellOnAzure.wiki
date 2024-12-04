@@ -32,5 +32,6 @@ VS 2022
 Example<br/> 
 Linux: `dotnet publish -r linux-x64`<br/>
 Windows: `dotnet publish -r win-x64`<br/>
+macOS: `dotnet publish -r osx-x64`
 
 Learn more about `dotnet` commands [here](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet#dotnet-commands)
