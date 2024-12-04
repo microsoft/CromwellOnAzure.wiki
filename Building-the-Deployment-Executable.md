@@ -1,5 +1,3 @@
-# Building the Deployment Executable
-
 ## Building on Linux
 
 ### Prerequisites
