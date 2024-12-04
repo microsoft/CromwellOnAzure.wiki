@@ -1,3 +1,5 @@
+The deployer can easily be built from any platform (and target any other platform) using the .NET SDK and the `dotnet` command-line interface.
+
 ## Building on Linux
 
 ### Prerequisites
