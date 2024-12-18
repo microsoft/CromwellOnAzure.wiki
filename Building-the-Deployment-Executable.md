@@ -29,14 +29,18 @@ The deployer can easily be built from any platform (and target any other platfor
 1. **Clone the Repository**  
    Clone the [Cromwell on Azure repository](https://github.com/microsoft/CromwellOnAzure).
 
-2. **Build the Solution**  
+1. **Remove `nuget.config`**  
+   Remove `nuget.config` from `src/ga4gh-tes`.<br/>
+   Note: do not include this file deletion if you make a PR.
+
+1. **Build the Solution**  
    Run the `dotnet build` command in your terminal (Bash, PowerShell, or Zsh).  
    - On Windows, you can also build the solution using Visual Studio 2022.
 
-3. **Run Tests**  
+1. **Run Tests**  
    Run the `dotnet test` command in your terminal to ensure everything is working correctly.
 
-4. **Publish the Executable**  
+1. **Publish the Executable**  
    Publish the `deploy-cromwell-on-azure` project as a [self-contained deployment](https://docs.microsoft.com/en-us/dotnet/core/deploying/#self-contained-deployments-scd) using the appropriate runtime identifier (RID) for your platform.
 
    Example commands:
