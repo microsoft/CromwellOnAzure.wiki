@@ -31,7 +31,7 @@ The deployer can easily be built from any platform (and target any other platfor
 
 1. **Remove `nuget.config`**  
    Remove `nuget.config` from `src/ga4gh-tes`.<br/>
-   Note: do not include this file deletion if you make a PR.
+   Note: Do not remove this file if you are an official contributor to https://github.com/microsoft/ga4gh-tes. Do not commit this file deletion if you make a PR.
 
 1. **Build the Solution**  
    Run the `dotnet build` command in your terminal (Bash, PowerShell, or Zsh).  
