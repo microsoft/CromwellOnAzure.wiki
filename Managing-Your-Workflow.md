@@ -47,6 +47,7 @@ All trigger JSON files include the following information:
 - The "WorkflowInputsUrl" is the url for your input JSON file. You can use this file to customize inputs to any workflow file.
 - The "WorkflowOptionsUrl" is only used with some workflow files. If you are not using it set this to `null`.
 - The "WorkflowDependenciesUrl" is only used with some workflow files. If you are not using it set this to `null`.
+- The "WorkflowLabelsUrl" is only used with some workflow files. If you are not using it set this to `null`.
 
 Your trigger file should be configured as follows:
 ```
@@ -54,14 +55,15 @@ Your trigger file should be configured as follows:
  "WorkflowUrl": <URL path to your WDL file in quotes>,
  "WorkflowInputsUrl": <URL path to your input json file in quotes>,
  "WorkflowOptionsUrl": <URL path to your workflow options json in quotes>,
- "WorkflowDependenciesUrl": <URL path to your workflow dependencies file in quotes>
+ "WorkflowDependenciesUrl": <URL path to your workflow dependencies file in quotes>,
+ "WorkflowLabelsUrl": <URL path to your workflow labels file in quotes>
 }
 ```
 
 By default, Cromwell on Azure mounts a storage account to your instance, which is found in your resource group after a successful deployment. You can [follow these steps](/docs/troubleshooting-guide.md/#Use-input-data-files-from-an-existing-Storage-account-that-my-lab-or-team-is-currently-using) to mount a different storage account that you manage or own, to your Cromwell on Azure instance.<br/>
 
 #### Specify file locations
-There are four main ways to specify the blob paths within your trigger JSON, "WorkflowUrl" WDL or CWL file, "WorkflowInputsUrl" JSON file, and "WorkflowDependenciesUrl" file. The "WorkflowOptionsUrl" file only supports the first format.<br/>
+There are four main ways to specify the blob paths within your trigger JSON, "WorkflowUrl" WDL or CWL file, "WorkflowInputsUrl" JSON file, "WorkflowDependenciesUrl" file, and "WorkflowInputsUrl" JSON file. The "WorkflowOptionsUrl" file only supports the first format.<br/>
 
 If using the default storage account or using a storage account connected to your Cromwell on Azure instance:
 1. For blobs/files hosted on an Azure Storage account that is connected to your Cromwell on Azure instance, the input path consists of 3 parts - the storage account name, the blob container name, blob/file path with extension, following this format:

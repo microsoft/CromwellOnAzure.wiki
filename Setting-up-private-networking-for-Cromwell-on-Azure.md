@@ -205,7 +205,8 @@ export AzureServicesAuthConnectionString="RunAs=Developer;DeveloperTool=AzureCli
     "WorkflowUrl": "/$storage_account_name/inputs/test/test.wdl",
     "WorkflowInputsUrl": "/$storage_account_name/inputs/test/testInputs.json",
     "WorkflowOptionsUrl": null,
-    "WorkflowDependenciesUrl": null
+    "WorkflowDependenciesUrl": null,
+    "WorkflowLabelsUrl": null
   }
 ```
 
