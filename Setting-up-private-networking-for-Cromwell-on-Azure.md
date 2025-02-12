@@ -53,7 +53,7 @@ az vm create -n PrivateDeployerVM3 -g $resource_group_name --vnet-name $vnet_nam
 ### 3. SSH into the deployer VM we created
 
 ```
-ssh azureuser@$(az vm show -d -g $resource_group_name -n $vnet_name_private --query publicIps -o tsv)
+ssh azureuser@$(az vm show -d -g $resource_group_name -n $vnet_name --query publicIps -o tsv)
     
     
 // Install AZ CLI
