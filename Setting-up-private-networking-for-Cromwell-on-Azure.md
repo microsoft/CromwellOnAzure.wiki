@@ -6,6 +6,7 @@ The following are instructions on how to setup a resource group, with storage ac
 ```
 subscription="aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
 resource_group_name=rgname
+jump_box=PrivateDeployerVM3
 vnet_name=vnetname
 mycontainerregistry=containerregistry
 storage_account_name=storageaccount123
@@ -47,13 +48,13 @@ az network vnet subnet update \
 ### 2. Provision a VM to run the CoA deployer. Since the CoA deployment will not have direct internet access, we need to create a temporary jumpbox on the virtal network with a public IP address so the deployer can have ssh access to the CoA deployment.
 
 ```
-az vm create -n PrivateDeployerVM3 -g $resource_group_name --vnet-name $vnet_name --subnet vmsubnet --image canonical:0001-com-ubuntu-server-jammy:22_04-lts-gen2:latest --admin-username azureuser --generate-ssh-keys
+az vm create -n $jump_box -g $resource_group_name --vnet-name $vnet_name --subnet vmsubnet --image canonical:0001-com-ubuntu-server-jammy:22_04-lts-gen2:latest --admin-username azureuser --generate-ssh-keys
 ```
     
 ### 3. SSH into the deployer VM we created
 
 ```
-ssh azureuser@$(az vm show -d -g $resource_group_name -n $vnet_name --query publicIps -o tsv)
+ssh azureuser@$(az vm show -d -g $resource_group_name -n $jump_box --query publicIps -o tsv)
     
     
 // Install AZ CLI
