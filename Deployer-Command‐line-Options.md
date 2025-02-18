@@ -41,17 +41,17 @@ If there is no default value, it will be automatically generated or selected.
 | BatchPrefix                    |                     | `mydept`                                                                      |
 | AksClusterName                 |                     | `myAksCluster`                                                                |
 | AksCoANamespace                | coa                 | `coa`                                                                         |
-| ManualHelmDeployment           |                     | `true` or `false`                                                             |
+| ManualHelmDeployment           | false               | `true` or `false`                                                             |
 | AksPoolSize                    | 2                   | `2`                                                                           |
 | CrossSubscriptionAKSDeployment | false               | `true` or `false`                                                             |
 | Silent                         | false               | `true` or `false`                                                             |
 | DeleteResourceGroupOnFailure   | false               | `true` or `false`                                                             |
-| DebugLogging                   | false               | `true`                                                                        |
-| Update                         | false               | `true`                                                                        |
+| DebugLogging                   | false               | `true` or `false`                                                             |
+| Update                         | false               | `true` or `false`                                                             |
 | CromwellVersion                | [See code](https://github.com/microsoft/CromwellOnAzure/blob/5985f86652423fea1398b3614af2eb5319966c80/src/deploy-cromwell-on-azure/scripts/env-03-external-images.txt#L1) | `86` |
 | TesImageName                   | Current release version | `mcr.microsoft.com/cromwellonazure/tes:5.3.0`                               |
 | TriggerServiceImageName        | Current release version | `mcr.microsoft.com/cromwellonazure/triggerservice:5.3.0`                    |
-| SkipTestWorkflow               | false               | `true`                                                                        |
+| SkipTestWorkflow               | false               | `true` or `false`                                                             |
 | Tags                           |                     | `key=value,key2=value2`                                                       |
 | PostgreSqlServerName           |                     | `mypsql`                                                                      |
 | PostgreSqlServerNameSuffix     | .postgres.database.azure.com | `.postgres.database.azure.com`                                             |
