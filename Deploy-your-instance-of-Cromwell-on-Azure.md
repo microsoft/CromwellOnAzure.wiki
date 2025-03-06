@@ -33,7 +33,9 @@ Download the required executable from [Releases](https://github.com/microsoft/Cr
       1. This string will be used to prefix the name of your Cromwell on Azure resource group and associated resources. If not specified, the default value of "coa" followed by random characters is used as a prefix for the resource group and all Azure resources created for your Cromwell on Azure instance. After installation, you can search for your resources using the `MainIdentifierPrefix` value.<br/>
    1. `ResourceGroupName` (*optional*, **required** when you only have owner-level access of the *resource group*)
       1. Specifies the name of a pre-existing resource group that you wish to deploy into.
-      
+   1. Environment variable named `GITHUB_TOKEN` (*optional*)
+      1. This reduces the chance you are rate limited by GitHub. Create a PAT and save it in the environment variable.
+
 Run the following at the command line or terminal after navigating to where your executable is saved:
 ```
 deploy-cromwell-on-azure-win.exe --SubscriptionId <Your subscription ID> --RegionName <Your region> --HelmBinaryPath <Helm binary path> --MainIdentifierPrefix <Your string> 
@@ -56,7 +58,7 @@ Deployment, including a small test workflow can take up to 25 minutes to complet
 Prepare, start or abort a workflow using instructions [here](docs/managing-your-workflow.md).
 
 ### Run the deployer in update mode
-First, download the latest binary deployer from the releases page.  You can then update a Cromwell on Azure instance using the `--update true` flag. As of version 5.1.0 you no longer need the aksclustername (see below if you are still on 4.x.x)
+First, download the latest binary deployer from the releases page.  You can then update a Cromwell on Azure instance using the `--update true` flag. As of version 5.1.0 you no longer need the aksclustername (see below if you are still on 4.x.x). The `GITHUB_TOKEN` environment variable is recommended (see above).
 
 The following are bash (Linux) and Powershell (Windows) commands to help you run the deployer by using the Azure CLI to retrieve the AKS Cluster Name. These assume you have recently used `az login` with the appropriate tenant to login.
 
