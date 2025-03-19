@@ -79,10 +79,11 @@ az storage account create --name $storage_account_name --resource-group $resourc
 
 az storage account network-rule add --resource-group $resource_group_name --account-name $storage_account_name --subnet vmsubnet --vnet-name $vnet_name
 az storage account network-rule add --resource-group $resource_group_name --account-name $storage_account_name --subnet sqlsubnet --vnet-name $vnet_name
-az storage account network-rule add --resource-group $resource_group_name --account-name $storage_account_name --subnet batchnodessubnet --vnet-name $vnet_name
+az storage account network-rule add --resource-group $resource_group_name --account-name $storage_account_name --subnet batchnodessubnet --vnet-name $vnet_name 
+  
+storageAccountId="/subscriptions/$subscription/resourceGroups/$resource_group_name/providers/Microsoft.Storage/storageAccounts/$storage_account_name"
     
-    storageAccountId="/subscriptions/$subscription/resourceGroups/$resource_group_name/providers/Microsoft.Storage/storageAccounts/$storage_account_name"
-    MSYS_NO_PATHCONV=1 az network private-endpoint create \
+MSYS_NO_PATHCONV=1 az network private-endpoint create \
             --name $private_endpoint_name_storage \
             --resource-group $resource_group_name \
             --vnet-name $vnet_name  \
@@ -163,8 +164,8 @@ sudo apt-get install helm
     
 // Set environment variables for CoA
 
-version=4.2.0
-coa_identifier=vsmp
+version=6.0.0
+coa_identifier=coap
 batchsubnetid=$(az network vnet subnet show --resource-group $resource_group_name --vnet-name $vnet_name --name batchnodessubnet --query id --output tsv)
     
 //Download the installer
