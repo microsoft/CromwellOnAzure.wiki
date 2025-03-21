@@ -177,10 +177,16 @@ chmod 744 deploy-cromwell-on-azure-linux
 // Add this back into the middle of the argument list for the deployer if deploying pre-v5.1.0
 //         --DockerInDockerImageName "$mycontainerregistry.azurecr.io/docker:v1" \
 
-// After 6.0.0 you need to download build-push-acr
+// After 6.0.0 you need to download build-push-acr 
+
+Please see notes on [6.0.0 deployment](https://github.com/microsoft/CromwellOnAzure/wiki/6.0.0-Migration-Guide#new-or-updated-deployments-maintaining-your-own-acr)
+
 wget https://github.com/microsoft/CromwellOnAzure/releases/download/$version/build-push-acr-linux.tar.gz
 tar -xf build-push-acr-linux.tar.gz 
 chmod 744 build-push-acr-linux
+
+export AzureServicesAuthConnectionString="RunAs=Developer;DeveloperTool=AzureCli"
+./build-push-acr-linux github --tag $version --cloud-name AzurePublicCloud --build-type CoA --subscription $subscription --resource-group $resource_group_name --registry $mycontainerregistry
    
 export AzureServicesAuthConnectionString="RunAs=Developer;DeveloperTool=AzureCli"
 ./deploy-cromwell-on-azure-linux --SubscriptionId $subscription --RegionName $location \
@@ -194,7 +200,8 @@ export AzureServicesAuthConnectionString="RunAs=Developer;DeveloperTool=AzureCli
         --VnetResourceGroupName $resource_group_name \
         --VmSubnetName vmsubnet \
         --PostgreSqlSubnetName sqlsubnet \
-        --HelmBinaryPath /usr/sbin/helm
+        --HelmBinaryPath /usr/sbin/helm \
+        --AcrId $mycontainerregistry
 ```
 
 ### 6. Update wdl
