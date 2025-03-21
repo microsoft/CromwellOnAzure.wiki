@@ -204,6 +204,21 @@ export AzureServicesAuthConnectionString="RunAs=Developer;DeveloperTool=AzureCli
         --TesImageName $mycontainerregistry.azurecr.io/cromwellonazure/tes:$version \
         --CromwellImageName $mycontainerregistry.azurecr.io/ga4gh/tes:$version \
         --TriggerServiceImageName $mycontainerregistry.azurecr.io/cromwellonazure/triggerservice:$version 
+
+
+// Before 6.0.0 you need to download build-push-acr 
+./deploy-cromwell-on-azure-linux --SubscriptionId $subscription --RegionName $location \
+        --MainIdentifierPrefix $coa_identifier \
+        --StorageAccountName $storage_account_name \
+        --PrivateNetworking true \
+        --BatchNodesSubnetId $batchsubnetid \
+        --DisableBatchNodesPublicIpAddress true \
+        --ResourceGroupName $resource_group_name \
+        --VnetName $vnet_name \
+        --VnetResourceGroupName $resource_group_name \
+        --VmSubnetName vmsubnet \
+        --PostgreSqlSubnetName sqlsubnet \
+        --HelmBinaryPath /usr/sbin/helm 
 ```
 
 ### 6. Update wdl
