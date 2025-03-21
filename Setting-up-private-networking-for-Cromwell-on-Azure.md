@@ -176,6 +176,11 @@ chmod 744 deploy-cromwell-on-azure-linux
 
 // Add this back into the middle of the argument list for the deployer if deploying pre-v5.1.0
 //         --DockerInDockerImageName "$mycontainerregistry.azurecr.io/docker:v1" \
+
+// After 6.0.0 you need to download build-push-acr
+wget https://github.com/microsoft/CromwellOnAzure/releases/download/$version/build-push-acr-linux.tar.gz
+tar -xf build-push-acr-linux.tar.gz 
+chmod 744 build-push-acr-linux
    
 export AzureServicesAuthConnectionString="RunAs=Developer;DeveloperTool=AzureCli"
 ./deploy-cromwell-on-azure-linux --SubscriptionId $subscription --RegionName $location \
