@@ -201,7 +201,9 @@ export AzureServicesAuthConnectionString="RunAs=Developer;DeveloperTool=AzureCli
         --VmSubnetName vmsubnet \
         --PostgreSqlSubnetName sqlsubnet \
         --HelmBinaryPath /usr/sbin/helm \
-        --AcrId $mycontainerregistry
+        --TesImageName $mycontainerregistry.azurecr.io/cromwellonazure/tes:$version \
+        --CromwellImageName $mycontainerregistry.azurecr.io/ga4gh/tes:$version \
+        --TriggerServiceImageName $mycontainerregistry.azurecr.io/cromwellonazure/triggerservice:$version 
 ```
 
 ### 6. Update wdl
